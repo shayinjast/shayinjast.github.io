@@ -3,1153 +3,3550 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Amirhossein Shayesteh-fard | Mechatronics Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Amirhossein Shayesteh-fard | Mechanical Engineering & Mechatronics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-main: #070b15;
-      --bg-card: rgba(13, 22, 43, 0.75);
-      --bg-modal: rgba(8, 14, 28, 0.96);
-      --nav-bg: rgba(7, 11, 21, 0.85);
-      --border-color: rgba(0, 210, 255, 0.16);
-      --border-hover: rgba(0, 210, 255, 0.45);
-      --accent: #00d2ff;
-      --accent-soft: rgba(0, 210, 255, 0.08);
-      --accent-glow: rgba(0, 210, 255, 0.25);
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --grid-color: rgba(0, 210, 255, 0.04);
-      --hazard-yellow: #facc15;
-      --hazard-border: rgba(250, 204, 21, 0.5);
+      --bg-main: #060b14;
+      --bg-panel: rgba(11, 20, 38, 0.78);
+      --bg-panel-solid: #0a1224;
+      --bg-elevated: rgba(15, 27, 50, 0.92);
+      --nav-bg: rgba(6, 11, 20, 0.86);
+      --border: rgba(0, 210, 255, 0.16);
+      --border-strong: rgba(0, 210, 255, 0.42);
+      --cyan: #00d2ff;
+      --cyan-soft: rgba(0, 210, 255, 0.09);
+      --mint: #10e5b4;
+      --amber: #f59e0b;
+      --amber-bright: #facc15;
+      --danger: #ef4444;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --grid-line: rgba(0, 210, 255, 0.045);
+      --radius: 18px;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--bg-main);
-      color: var(--text-primary);
-      font-family: 'Inter', sans-serif;
+      background: var(--bg-main);
+      color: var(--text);
+      font-family: var(--sans);
       line-height: 1.65;
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
     }
 
-    body.rtl {
-      font-family: 'Vazirmatn', sans-serif;
-    }
+    body.rtl { font-family: 'Vazirmatn', var(--sans); }
 
-    /* Blueprint grid */
-    .blueprint-grid {
+    /* Ambient blueprint grid & subtle glow */
+    .bg-grid {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       background-image:
-        linear-gradient(var(--grid-color) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
-      background-size: 40px 40px;
+        radial-gradient(circle at 78% 18%, rgba(0, 210, 255, 0.11), transparent 40%),
+        radial-gradient(circle at 12% 70%, rgba(14, 165, 233, 0.07), transparent 42%),
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
     }
 
-    /* Nav */
+    /* ================= NAVBAR ================= */
     nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       background: var(--nav-bg);
-      border-bottom: 1px solid var(--border-color);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .nav-container {
-      max-width: 1100px;
+    .nav-inner {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 0.9rem 1.5rem;
+      padding: 0.85rem 1.4rem;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
     }
 
     .logo {
-      font-weight: 800;
-      font-size: 1.1rem;
-      color: var(--accent);
-      text-decoration: none;
-      letter-spacing: -0.01em;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.6rem;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(0,210,255,0.22), rgba(2,132,199,0.12));
+      border: 1px solid rgba(0,210,255,0.45);
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .logo-sub {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      color: var(--cyan);
+      letter-spacing: 0.05em;
+      line-height: 1.1;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
 
-    .nav-links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .lang-btn {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--border-color);
-      padding: 0.4rem 0.9rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      transition: all 0.2s;
-    }
-
-    .lang-btn:hover {
-      background: var(--accent);
-      color: #000;
-    }
-
-    /* Hamburger Menu Icon */
-    .menu-toggle {
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      width: 24px;
-      height: 18px;
-      background: transparent;
+    .nav-links a,
+    .nav-links button.nav-link-btn {
+      background: none;
       border: none;
-      cursor: pointer;
-      z-index: 110;
-    }
-
-    .menu-toggle span {
-      display: block;
-      width: 100%;
-      height: 2.2px;
-      background: var(--accent);
-      border-radius: 2px;
-      transition: transform 0.3s, opacity 0.3s;
-    }
-
-    /* Mobile Drawer */
-    .mobile-drawer {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 9, 18, 0.97);
-      backdrop-filter: blur(20px);
-      z-index: 95;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 2rem;
-      transform: translateY(-100%);
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .mobile-drawer.open {
-      transform: translateY(0);
-    }
-
-    .mobile-drawer a {
-      color: var(--text-primary);
-      font-size: 1.3rem;
-      font-weight: 600;
+      color: var(--muted);
       text-decoration: none;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
       transition: color 0.2s;
+      white-space: nowrap;
     }
 
-    .mobile-drawer a:hover {
-      color: var(--accent);
-    }
+    .nav-links a:hover,
+    .nav-links button.nav-link-btn:hover { color: var(--cyan); }
 
-    /* Main */
-    main {
-      position: relative;
-      z-index: 1;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 1.5rem 4rem;
-    }
-
-    /* Hero */
-    .hero-container {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 2rem;
-      align-items: center;
-      min-height: 70vh;
-      padding: 4rem 0 3rem;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .hero-info {
+    .nav-controls {
       display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
+      align-items: center;
+      gap: 0.65rem;
     }
 
-    .badge {
+    /* Language Dropdown */
+    .lang-dropdown { position: relative; }
+
+    .lang-trigger {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--border-color);
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
+      gap: 0.45rem;
+      padding: 0.42rem 0.72rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--cyan-soft);
+      color: var(--text);
+      font-family: inherit;
       font-size: 0.8rem;
       font-weight: 600;
-      font-family: 'JetBrains Mono', monospace;
-      width: fit-content;
-    }
-
-    .hero-info h1 {
-      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-      margin-top: 1rem;
-    }
-
-    .btn-primary, .btn-outline, .btn-disabled {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.3rem;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.22s;
       cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      white-space: nowrap;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #050912;
-      box-shadow: 0 0 20px var(--accent-glow);
-      border: none;
+    .lang-trigger:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 210, 255, 0.14);
     }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 28px var(--accent);
+    .flag-svg {
+      width: 20px;
+      height: 14px;
+      border-radius: 2.5px;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.16);
+      flex-shrink: 0;
+      display: block;
     }
 
-    .btn-outline {
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      background: rgba(13, 22, 43, 0.4);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .btn-disabled {
-      border: 1px dashed rgba(255, 255, 255, 0.15);
-      background: rgba(255, 255, 255, 0.03);
-      color: #64748b;
-      cursor: not-allowed;
-    }
-
-    /* Animated Robotic Arm SVG */
-    .robot-arm-container {
-      position: relative;
-      width: 100%;
-      max-width: 420px;
-      aspect-ratio: 1;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .arm-hud-ring {
+    .lang-menu {
       position: absolute;
-      border: 1px dashed rgba(0, 210, 255, 0.2);
-      border-radius: 50%;
-      animation: spin 20s linear infinite;
+      top: calc(100% + 8px);
+      inset-inline-end: 0;
+      min-width: 205px;
+      background: #0b1427;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 0.4rem;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 150;
     }
 
-    .ring-1 { width: 90%; height: 90%; animation-duration: 25s; }
-    .ring-2 { width: 70%; height: 70%; animation-duration: 15s; animation-direction: reverse; }
-
-    @keyframes spin {
-      100% { transform: rotate(360deg); }
+    .lang-dropdown.open .lang-menu {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
     }
 
-    /* Kinematic Arm Joint Animations */
-    .arm-base { transform-origin: 200px 320px; }
-    .shoulder { animation: swingShoulder 12s ease-in-out infinite alternate; transform-origin: 200px 290px; }
-    .elbow { animation: swingElbow 10s ease-in-out infinite alternate; transform-origin: 160px 170px; }
-    .wrist { animation: swingWrist 8s ease-in-out infinite alternate; transform-origin: 280px 110px; }
-    .gripper-left { animation: gripL 5s ease-in-out infinite alternate; transform-origin: 320px 80px; }
-    .gripper-right { animation: gripR 5s ease-in-out infinite alternate; transform-origin: 330px 90px; }
-
-    @keyframes swingShoulder {
-      0% { transform: rotate(-5deg); }
-      50% { transform: rotate(15deg); }
-      100% { transform: rotate(-10deg); }
-    }
-
-    @keyframes swingElbow {
-      0% { transform: rotate(10deg); }
-      50% { transform: rotate(-20deg); }
-      100% { transform: rotate(15deg); }
-    }
-
-    @keyframes swingWrist {
-      0% { transform: rotate(-15deg); }
-      50% { transform: rotate(25deg); }
-      100% { transform: rotate(-5deg); }
-    }
-
-    @keyframes gripL {
-      0%, 30% { transform: rotate(0deg); }
-      50%, 100% { transform: rotate(-12deg); }
-    }
-
-    @keyframes gripR {
-      0%, 30% { transform: rotate(0deg); }
-      50%, 100% { transform: rotate(12deg); }
-    }
-
-    /* Bento Grid Layout */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 1.25rem;
-      margin-top: 3rem;
-    }
-
-    .bento-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 1.6rem;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    .lang-option {
+      width: 100%;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.65rem;
+      padding: 0.55rem 0.7rem;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.18s;
+      text-align: start;
     }
 
-    .bento-card:hover {
-      border-color: var(--border-hover);
-      box-shadow: 0 10px 30px rgba(0, 210, 255, 0.08);
-      transform: translateY(-3px);
-    }
-
-    /* Bento sizing */
-    .span-4 { grid-column: span 4; }
-    .span-3 { grid-column: span 3; }
-    .span-2 { grid-column: span 2; }
-    .span-6 { grid-column: span 6; }
-
-    .bento-card-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      display: flex;
+    .lang-option-left {
+      display: inline-flex;
       align-items: center;
       gap: 0.6rem;
     }
 
-    .bento-card-title::before {
-      content: "";
-      width: 4px;
-      height: 18px;
-      background: var(--accent);
-      border-radius: 4px;
+    .lang-option:hover { background: rgba(0, 210, 255, 0.1); }
+    .lang-option.active { background: rgba(0, 210, 255, 0.16); color: var(--cyan); font-weight: 700; }
+    .lang-option.soon { opacity: 0.72; }
+
+    .soon-chip {
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 0.1rem 0.42rem;
+      border-radius: 6px;
+      background: rgba(250, 204, 21, 0.13);
+      color: var(--amber-bright);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      letter-spacing: 0.03em;
     }
 
-    /* Progress Indicators in Bento */
-    .skills-summary-box {
+    /* Hamburger button (always visible for quick drawer access) */
+    .hamburger-btn {
+      width: 38px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(15, 27, 50, 0.65);
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      align-items: center;
+      justify-content: center;
+      gap: 4.5px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      flex-shrink: 0;
     }
 
-    .summary-bar {
+    .hamburger-btn:hover {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+    }
+
+    .hamburger-btn span {
+      width: 18px;
+      height: 2px;
+      background: var(--cyan);
+      border-radius: 99px;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+
+    /* Slide-out Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 14, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 220;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      inset-inline-end: 0;
+      width: min(330px, 88vw);
+      background: #081020;
+      border-inline-start: 1px solid var(--border-strong);
+      z-index: 230;
+      padding: 1.4rem;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 1.25rem;
+      transform: translateX(102%);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-y: auto;
     }
 
-    .bar-label {
+    body.rtl .drawer { transform: translateX(-102%); }
+    .drawer.open { transform: translateX(0) !important; }
+
+    .drawer-head {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      font-size: 0.85rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-title {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--cyan);
+      letter-spacing: 0.06em;
+    }
+
+    .icon-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.2s;
+    }
+
+    .icon-close:hover { background: var(--cyan); color: #040812; }
+
+    .drawer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .drawer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.78rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: rgba(255,255,255,0.02);
+      color: var(--text);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: start;
+      transition: all 0.2s;
+    }
+
+    .drawer-item:hover {
+      border-color: var(--border-strong);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+    }
+
+    .drawer-item.featured {
+      border-color: rgba(0, 210, 255, 0.38);
+      background: linear-gradient(135deg, rgba(0,210,255,0.14), rgba(2,132,199,0.08));
+      color: var(--cyan);
+    }
+
+    .drawer-idx {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--dim);
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.4rem 4rem;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2.2rem;
+      align-items: center;
+      padding: 3.2rem 0 2.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: fit-content;
+      padding: 0.34rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 8px var(--mint);
+      animation: pulseLive 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseLive {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    body.rtl .hero h1 { letter-spacing: 0; line-height: 1.3; }
+
+    .hero h1 .accent-name { color: var(--cyan); }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.8vw, 1.18rem);
+      color: var(--muted);
       font-weight: 500;
     }
 
-    .bar-track {
+    .hero-meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.15rem;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.34rem 0.7rem;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(15, 27, 50, 0.72);
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .meta-pill svg { color: var(--cyan); flex-shrink: 0; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 0.65rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.48rem;
+      padding: 0.68rem 1.15rem;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.87rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00d2ff, #0284c7);
+      color: #030712;
+      border: none;
+      box-shadow: 0 8px 24px rgba(0, 210, 255, 0.24);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 210, 255, 0.38);
+    }
+
+    .btn-outline {
+      background: rgba(15, 27, 50, 0.68);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .btn-disabled {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--dim);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      cursor: not-allowed;
+    }
+
+    /* 3D Interactive Robotic Arm Stage */
+    .robot-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3.5;
+      min-height: 315px;
+      border-radius: 22px;
+      border: 1px solid rgba(0, 210, 255, 0.28);
+      background:
+        radial-gradient(circle at 50% 42%, rgba(0, 210, 255, 0.11), rgba(6, 11, 20, 0.92) 72%);
+      box-shadow: inset 0 0 60px rgba(0, 210, 255, 0.05), 0 20px 55px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+    }
+
+    #robotCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .robot-hud-top {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      pointer-events: none;
+      direction: ltr;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 8px;
+      background: rgba(6, 11, 20, 0.78);
+      border: 1px solid rgba(0, 210, 255, 0.28);
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--cyan);
+      backdrop-filter: blur(8px);
+    }
+
+    body.rtl .hud-pill.state-pill { font-family: 'Vazirmatn', var(--mono); }
+
+    .state-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #64748b;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    .robot-stage[data-mood="happy"] .state-dot {
+      background: var(--mint);
+      box-shadow: 0 0 10px var(--mint);
+    }
+    .robot-stage[data-mood="happy"] .state-pill {
+      border-color: rgba(16, 229, 180, 0.5);
+      color: var(--mint);
+    }
+
+    .robot-stage[data-mood="sad"] .state-dot {
+      background: var(--amber);
+      box-shadow: 0 0 8px var(--amber);
+    }
+    .robot-stage[data-mood="sad"] .state-pill {
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+    }
+
+    .robot-stage[data-mood="sleep"] .state-dot {
+      background: #64748b;
+      box-shadow: none;
+    }
+    .robot-stage[data-mood="sleep"] .state-pill {
+      border-color: rgba(148, 163, 184, 0.28);
+      color: #94a3b8;
+    }
+
+    .robot-hud-bottom {
+      position: absolute;
+      bottom: 10px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      pointer-events: none;
+      direction: ltr;
+    }
+
+    .hud-telemetry {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: rgba(148, 163, 184, 0.85);
+      background: rgba(6, 11, 20, 0.68);
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .hud-hint {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      color: rgba(203, 213, 225, 0.78);
+      background: rgba(6, 11, 20, 0.68);
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    body.rtl .hud-hint { font-family: 'Vazirmatn', var(--sans); direction: rtl; }
+
+    /* ================= BENTO GRID ================= */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1.2rem;
+      margin-top: 2.2rem;
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.55rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      min-width: 0;
+      scroll-margin-top: 84px;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 32px rgba(0, 210, 255, 0.08);
+    }
+
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-3 { grid-column: span 3; }
+    .span-2 { grid-column: span 2; }
+
+    .card-index {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    body.rtl .card-index { letter-spacing: 0; font-family: 'Vazirmatn', var(--mono); }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-desc {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .edu-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 1.2rem;
+      margin-top: 0.9rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      font-size: 0.85rem;
+    }
+
+    .edu-strip strong { color: var(--text); }
+    .edu-strip span { color: var(--cyan); font-weight: 500; }
+
+    /* Skills summary card inside Bento */
+    .summary-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+      margin-top: 0.7rem;
+    }
+
+    .sum-item { display: flex; flex-direction: column; gap: 0.25rem; }
+
+    .sum-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .sum-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .sum-pct {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--cyan);
+    }
+
+    .sum-track {
       height: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
       overflow: hidden;
     }
 
-    .bar-fill {
+    .sum-fill {
       height: 100%;
-      background: linear-gradient(90deg, #00d2ff, #0088ff);
-      border-radius: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #00d2ff, #10e5b4);
     }
 
-    /* Construction Cards with Hazard Stripes & Siren */
+    /* Hazard / Under Construction cards */
     .hazard-card {
       padding: 0;
       overflow: hidden;
-      border: 1px solid var(--hazard-border);
+      border-color: rgba(250, 204, 21, 0.45);
     }
 
     .hazard-card:hover {
-      border-color: var(--hazard-yellow);
+      border-color: var(--amber-bright);
+      box-shadow: 0 12px 32px rgba(250, 204, 21, 0.12);
     }
 
-    .hazard-stripe {
-      height: 12px;
-      background-size: 30px 30px;
+    .hazard-tape {
+      height: 11px;
+      width: 100%;
+      flex-shrink: 0;
+      background-size: 32px 32px;
       background-image: linear-gradient(
         -45deg,
-        #070b15 25%,
-        var(--hazard-yellow) 25%,
-        var(--hazard-yellow) 50%,
-        #070b15 50%,
-        #070b15 75%,
-        var(--hazard-yellow) 75%,
-        var(--hazard-yellow) 100%
+        #070b14 25%,
+        #facc15 25%,
+        #facc15 50%,
+        #070b14 50%,
+        #070b14 75%,
+        #facc15 75%,
+        #facc15 100%
       );
-      animation: hazardSlide 1.2s linear infinite;
+      animation: tapeMove 1.3s linear infinite;
     }
 
-    @keyframes hazardSlide {
+    .hazard-tape.rev { animation-direction: reverse; height: 9px; }
+
+    @keyframes tapeMove {
       from { background-position: 0 0; }
-      to { background-position: 30px 0; }
+      to { background-position: 32px 0; }
     }
 
     .hazard-body {
-      padding: 1.6rem;
+      padding: 1.5rem 1.45rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 0.8rem;
+      gap: 0.65rem;
+      flex: 1;
+      justify-content: center;
     }
 
-    .siren-icon {
-      width: 42px;
-      height: 42px;
-      animation: sirenPulse 1.2s ease-in-out infinite alternate;
+    .siren-svg {
+      width: 46px;
+      height: 46px;
+      overflow: visible;
     }
 
-    @keyframes sirenPulse {
-      0% { transform: scale(1); filter: drop-shadow(0 0 2px var(--hazard-yellow)); }
-      100% { transform: scale(1.15); filter: drop-shadow(0 0 12px #f59e0b); }
+    .siren-ray {
+      stroke: #facc15;
+      animation: rayFlash 1.1s ease-in-out infinite;
+    }
+    .siren-ray.alt { animation-delay: 0.55s; }
+    .siren-dome { animation: domeFlash 1.1s ease-in-out infinite; }
+    .siren-glow { transform-origin: 32px 34px; animation: haloPulse 1.1s ease-in-out infinite; }
+
+    @keyframes rayFlash {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.18; }
+    }
+    @keyframes domeFlash {
+      0%, 100% { fill: #f97316; }
+      50% { fill: #facc15; }
+    }
+    @keyframes haloPulse {
+      0%, 100% { opacity: 0.35; transform: scale(1.12); fill: #ef4444; }
+      50% { opacity: 0.1; transform: scale(0.92); fill: #facc15; }
     }
 
     .hazard-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      background: #000;
-      color: var(--hazard-yellow);
-      border: 1px solid var(--hazard-yellow);
-      padding: 0.25rem 0.7rem;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-family: 'JetBrains Mono', monospace;
+      gap: 0.42rem;
+      padding: 0.24rem 0.72rem;
+      border-radius: 7px;
+      background: #0b0f18;
+      border: 1.5px solid #facc15;
+      color: #facc15;
+      font-family: var(--mono);
+      font-size: 0.7rem;
       font-weight: 700;
+      letter-spacing: 0.05em;
     }
+
+    body.rtl .hazard-badge { letter-spacing: 0; font-family: 'Vazirmatn', var(--mono); }
 
     .hazard-dot {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: #ef4444;
-      box-shadow: 0 0 6px #ef4444;
-      animation: blink 1s infinite;
+      box-shadow: 0 0 8px #ef4444;
+      animation: dotBlink 1s ease-in-out infinite;
     }
 
-    @keyframes blink {
+    @keyframes dotBlink {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
+      50% { opacity: 0.25; }
     }
 
-    /* Social Contacts list */
-    .contact-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 0.8rem;
-      width: 100%;
-    }
-
-    .contact-item {
+    /* ================= INSTAGRAM-STYLE GALLERY FEED ================= */
+    .feed-header {
       display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-color);
-      padding: 0.75rem 1rem;
-      border-radius: 10px;
-      color: var(--text-primary);
-      text-decoration: none;
-      font-size: 0.85rem;
-      transition: all 0.2s;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
     }
 
-    .contact-item:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+
+    .filter-pill {
+      padding: 0.32rem 0.76rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 27, 50, 0.55);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .filter-pill:hover { border-color: var(--cyan); color: var(--text); }
+    .filter-pill.active {
+      background: var(--cyan);
+      color: #030712;
+      border-color: var(--cyan);
+    }
+
+    .ig-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .ig-tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #0a1428;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.22s, transform 0.22s;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0;
+    }
+
+    .ig-tile:hover {
+      border-color: var(--cyan);
       transform: translateY(-2px);
     }
 
-    /* Skills Matrix Dashboard Modal */
+    .ig-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .ig-tile:hover img { transform: scale(1.04); }
+
+    .ig-placeholder {
+      width: 100%;
+      height: 100%;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(0, 210, 255, 0.1), transparent 65%),
+        linear-gradient(rgba(0,210,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,210,255,0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 22px 22px, 22px 22px;
+      color: var(--muted);
+    }
+
+    .ig-placeholder-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      border: 1px dashed rgba(0, 210, 255, 0.42);
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      background: rgba(0, 210, 255, 0.06);
+    }
+
+    .ig-placeholder strong {
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .ig-placeholder span {
+      font-size: 0.74rem;
+      color: var(--muted);
+      max-width: 210px;
+      line-height: 1.4;
+    }
+
+    .ig-tag {
+      position: absolute;
+      top: 10px;
+      inset-inline-start: 10px;
+      padding: 0.18rem 0.52rem;
+      border-radius: 6px;
+      background: rgba(6, 11, 20, 0.78);
+      border: 1px solid rgba(0, 210, 255, 0.35);
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(6px);
+      z-index: 2;
+    }
+
+    .ig-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(4, 9, 18, 0.92), rgba(4, 9, 18, 0.18) 60%, transparent);
+      opacity: 0;
+      transition: opacity 0.22s;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      text-align: start;
+      padding: 0.95rem;
+      gap: 0.2rem;
+    }
+
+    .ig-tile:hover .ig-overlay { opacity: 1; }
+
+    .ig-overlay-date {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--cyan);
+    }
+
+    .ig-overlay-cap {
+      font-size: 0.78rem;
+      color: #f8fafc;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ================= CONTACT GRID (FIXED ICONS & NO OVERFLOW) ================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.6rem;
+    }
+
+    .social-card {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.88rem 1rem;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.22s;
+      min-width: 0;
+      position: relative;
+    }
+
+    .social-card:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 210, 255, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .social-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .social-icon-box.email { background: rgba(0, 210, 255, 0.14); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3); }
+    .social-icon-box.linkedin { background: #0a66c2; color: #ffffff; }
+    .social-icon-box.instagram { background: linear-gradient(135deg, #f58529 0%, #dd2a7b 48%, #8134af 78%, #515bd4 100%); color: #ffffff; }
+    .social-icon-box.telegram { background: #26a5e4; color: #ffffff; }
+
+    .social-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .social-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .social-value {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text);
+      direction: ltr;
+      text-align: start;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      line-height: 1.3;
+    }
+
+    .copy-mini {
+      background: rgba(0, 210, 255, 0.1);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 210, 255, 0.28);
+      border-radius: 7px;
+      padding: 0.28rem 0.5rem;
+      font-size: 0.7rem;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.18s;
+    }
+
+    .copy-mini:hover { background: var(--cyan); color: #030712; }
+
+    /* ================= SKILLS MATRIX MODAL ================= */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: var(--bg-modal);
-      backdrop-filter: blur(20px);
-      z-index: 200;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.35s ease;
+      background: rgba(2, 6, 15, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      z-index: 300;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 1.5rem;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
     }
 
-    .modal-overlay.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
 
-    .modal-container {
-      background: #091020;
-      border: 1px solid var(--accent);
-      box-shadow: 0 10px 40px rgba(0, 210, 255, 0.2);
-      border-radius: 20px;
+    .modal-box {
       width: 100%;
-      max-width: 960px;
-      max-height: 85vh;
+      max-width: 1120px;
+      max-height: 92vh;
+      background: #081020;
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), 0 0 40px rgba(0, 210, 255, 0.12);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      transform: scale(0.95);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .modal-overlay.active .modal-container {
-      transform: scale(1);
-    }
+    .modal-overlay.open .modal-box { transform: translateY(0) scale(1); }
 
     .modal-header {
-      padding: 1.25rem 1.75rem;
-      border-bottom: 1px solid var(--border-color);
+      padding: 1.15rem 1.45rem;
+      border-bottom: 1px solid var(--border);
       display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      background: rgba(0, 0, 0, 0.2);
+      gap: 0.9rem;
+      background: rgba(4, 9, 19, 0.65);
     }
 
-    .modal-close {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--border-color);
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      cursor: pointer;
+    .modal-title-wrap h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .modal-title-wrap p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .modal-head-actions {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      transition: all 0.2s;
+      gap: 0.55rem;
     }
 
-    .modal-close:hover {
-      background: var(--accent);
-      color: #000;
+    .modal-toolbar {
+      padding: 0.85rem 1.45rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: rgba(11, 20, 38, 0.55);
     }
+
+    .matrix-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .legend-dot.done { background: var(--mint); box-shadow: 0 0 6px var(--mint); }
+    .legend-dot.next { background: var(--amber-bright); box-shadow: 0 0 6px var(--amber-bright); }
+    .legend-dot.todo { border: 1.5px solid #475569; background: transparent; }
 
     .modal-body {
-      padding: 1.75rem;
+      padding: 1.35rem 1.45rem 2rem;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 1.8rem;
     }
 
-    .matrix-section-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 0.9rem;
+    .matrix-group-head {
       display: flex;
       align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid rgba(0, 210, 255, 0.14);
+    }
+
+    .matrix-group-head h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .matrix-group-count {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      padding: 0.12rem 0.5rem;
+      border-radius: 99px;
+    }
+
+    .matrix-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .skill-row-card {
+      background: rgba(14, 25, 48, 0.76);
+      border: 1px solid rgba(0, 210, 255, 0.14);
+      border-radius: 15px;
+      padding: 1.1rem 1.2rem;
+      transition: border-color 0.2s;
+    }
+
+    .skill-row-card:hover { border-color: rgba(0, 210, 255, 0.36); }
+    .skill-row-card.zero { border-color: rgba(245, 158, 11, 0.24); }
+
+    .skill-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .skill-identity {
+      display: flex;
+      align-items: center;
+      gap: 0.78rem;
+      min-width: 0;
+    }
+
+    .sw-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    .skill-name-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .skill-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .skill-cat-tag {
+      font-size: 0.68rem;
+      color: var(--muted);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+
+    .skill-subnote {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.12rem;
+    }
+
+    .skill-stats {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .skill-pct-pill {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border: 1px solid rgba(0, 210, 255, 0.28);
+      padding: 0.22rem 0.6rem;
+      border-radius: 8px;
+    }
+
+    .skill-pct-pill.zero {
+      color: var(--amber-bright);
+      background: rgba(250, 204, 21, 0.08);
+      border-color: rgba(250, 204, 21, 0.35);
+    }
+
+    .skill-pct-pill.full {
+      color: var(--mint);
+      background: rgba(16, 229, 180, 0.1);
+      border-color: rgba(16, 229, 180, 0.4);
+    }
+
+    /* ===== Stepped Milestone Progress Bar ===== */
+    .milestone-scroll {
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
+      direction: ltr; /* Always sweep L->R for software milestone progression */
+    }
+
+    .milestone-scroll::-webkit-scrollbar { height: 6px; }
+    .milestone-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 99px; }
+    .milestone-scroll::-webkit-scrollbar-thumb { background: rgba(0, 210, 255, 0.3); border-radius: 99px; }
+
+    .milestone-inner {
+      position: relative;
+      padding-top: 0.15rem;
+    }
+
+    .ms-labels {
+      display: grid;
+      gap: 0;
+      margin-bottom: 0.48rem;
+      align-items: end;
+    }
+
+    .ms-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 4px;
+      gap: 0.26rem;
+      transition: transform 0.25s;
+    }
+
+    .ms-badge {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.08rem 0.36rem;
+      border-radius: 5px;
+      background: rgba(250, 204, 21, 0.14);
+      color: var(--amber-bright);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(3px);
+      transition: opacity 0.28s, transform 0.28s;
+    }
+
+    .ms-step.next-active .ms-badge { opacity: 1; transform: translateY(0); }
+
+    body.rtl .ms-badge,
+    body.rtl .ms-text { font-family: 'Vazirmatn', var(--sans); }
+
+    .ms-text {
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: #64748b;
+      transition: color 0.28s;
+    }
+
+    .ms-step.is-done-target.ticked .ms-text { color: #e2e8f0; }
+    .ms-step.next-active .ms-text { color: var(--amber-bright); }
+
+    .ms-icon {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 1.8px solid #475569;
+      background: #0b1426;
+      color: transparent;
+      display: grid;
+      place-items: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .ms-step.is-done-target.ticked .ms-icon {
+      border-color: var(--mint);
+      background: var(--mint);
+      color: #04121d;
+      box-shadow: 0 0 12px rgba(16, 229, 180, 0.6);
+      transform: scale(1.12);
+    }
+
+    .ms-step.next-active .ms-icon {
+      border-color: var(--amber-bright);
+      background: rgba(250, 204, 21, 0.16);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
+      animation: nextPulse 1.5s ease-in-out infinite;
+    }
+
+    .ms-step.next-active .ms-icon::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--amber-bright);
+    }
+
+    @keyframes nextPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(250, 204, 21, 0); }
+    }
+
+    .ms-track {
+      position: relative;
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .ms-dividers {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .ms-dividers span {
+      border-right: 1px solid rgba(6, 11, 20, 0.68);
+    }
+    .ms-dividers span:last-child { border-right: none; }
+
+    .ms-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7, #00d2ff 60%, #10e5b4);
+      box-shadow: 0 0 14px rgba(0, 210, 255, 0.5);
+      transition: width 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+    }
+
+    .ms-foot {
+      margin-top: 0.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .ms-foot .gap-note { color: #fbbf24; font-weight: 500; }
+    .ms-foot .done-note { color: var(--mint); font-weight: 500; }
+
+    /* ================= LIGHTBOX ================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 14, 0.92);
+      backdrop-filter: blur(14px);
+      z-index: 350;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 1.2rem;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lb-card {
+      width: min(760px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0a1326;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .lb-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #060b14;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .lb-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .lb-content {
+      padding: 1.2rem 1.4rem 1.4rem;
+      display: flex;
+      flex-direction: column;
       gap: 0.5rem;
     }
 
-    .matrix-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.2rem;
-    }
-
-    .matrix-card {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(0, 210, 255, 0.12);
-      border-radius: 12px;
-      padding: 1.1rem;
-    }
-
-    .matrix-skill-header {
+    .lb-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 0.5rem;
+      align-items: center;
+      gap: 0.75rem;
     }
 
-    .matrix-skill-name {
-      font-weight: 700;
-      font-size: 0.95rem;
+    .lb-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.6rem;
     }
 
-    .matrix-skill-count {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--accent);
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #0f1c34;
+      border: 1px solid var(--cyan);
+      color: var(--text);
+      padding: 0.6rem 1.15rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s, transform 0.22s;
+      z-index: 400;
+      text-align: center;
+      max-width: 90vw;
     }
 
-    .matrix-details {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      margin-top: 0.45rem;
-      line-height: 1.4;
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     footer {
+      position: relative;
+      z-index: 1;
       text-align: center;
-      padding: 3rem 1.5rem;
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      border-top: 1px solid var(--border-color);
-      margin-top: 5rem;
+      padding: 2.2rem 1.4rem 2.8rem;
+      color: var(--muted);
+      font-size: 0.83rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2.5rem;
     }
 
-    @media (max-width: 900px) {
-      .hero-container {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding: 2.5rem 0;
-      }
-      .hero-info { align-items: center; }
-      .hero-actions { justify-content: center; }
-      .robot-arm-container { margin: 0 auto; max-width: 320px; }
-      .bento-grid { grid-template-columns: 1fr; }
-      .span-2, .span-3, .span-4, .span-6 { grid-column: span 1; }
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; padding-top: 2.2rem; }
+      .robot-stage { max-width: 560px; margin: 0 auto; aspect-ratio: 4 / 3; }
       .nav-links { display: none; }
-      .menu-toggle { display: flex; }
+      .span-4, .span-2, .span-3, .span-6 { grid-column: span 6; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner { padding: 0.78rem 1rem; }
+      main { padding: 0 1rem 3rem; }
+      .ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .modal-box { max-height: 94vh; border-radius: 16px; }
+      .modal-header, .modal-toolbar, .modal-body { padding-left: 1rem; padding-right: 1rem; }
+      .logo-sub { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hazard-tape, .hazard-dot, .siren-ray, .siren-dome, .siren-glow, .live-dot { animation: none; }
+      .ms-fill { transition: none; }
     }
   </style>
 </head>
 <body>
+  <div class="bg-grid" aria-hidden="true"></div>
 
-  <div class="blueprint-grid" aria-hidden="true"></div>
-
-  <!-- Navbar -->
+  <!-- ================= NAVBAR ================= -->
   <nav>
-    <div class="nav-container">
-      <a href="#" class="logo" data-i18n="navLogo">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
-        <span>A. Shayesteh-fard</span>
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"></path>
+          </svg>
+        </span>
+        <span>
+          <span data-i18n="navLogo">A. Shayesteh-fard</span>
+          <span class="logo-sub" data-i18n="navLogoSub">// MECHATRONICS</span>
+        </span>
       </a>
+
       <div class="nav-links">
         <a href="#about" data-i18n="navAbout">About</a>
-        <a href="#skills" data-i18n="navSkills">Skills Matrix</a>
+        <button class="nav-link-btn" type="button" onclick="openSkillsModal()" data-i18n="navSkills">Skills Matrix</button>
         <a href="#research" data-i18n="navResearch">Research</a>
         <a href="#work" data-i18n="navWork">Projects</a>
+        <a href="#moments" data-i18n="navMoments">Updates</a>
         <a href="#contact" data-i18n="navContact">Contact</a>
       </div>
-      <div class="nav-actions">
-        <button class="lang-btn" id="langToggle">فارسی</button>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+
+      <div class="nav-controls">
+        <!-- 6-Language Switcher with inline SVG Flags -->
+        <div class="lang-dropdown" id="langDropdown">
+          <button class="lang-trigger" id="langTrigger" type="button" aria-haspopup="true" aria-expanded="false">
+            <span id="currentFlag"></span>
+            <span id="currentLangCode">EN</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="lang-menu" role="menu" id="langMenu"></div>
+        </div>
+
+        <!-- Hamburger Menu Trigger -->
+        <button class="hamburger-btn" id="hamburgerBtn" type="button" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </nav>
 
-  <!-- Mobile Drawer -->
-  <div class="mobile-drawer" id="mobileDrawer">
-    <a href="#about" data-i18n="navAbout">About</a>
-    <a href="#skills" data-i18n="navSkills">Skills Matrix</a>
-    <a href="#research" data-i18n="navResearch">Research</a>
-    <a href="#work" data-i18n="navWork">Projects</a>
-    <a href="#contact" data-i18n="navContact">Contact</a>
-  </div>
+  <!-- Slide-out Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Site Menu">
+    <div class="drawer-head">
+      <span class="drawer-title" data-i18n="drawerTitle">// NAVIGATION & TOOLS</span>
+      <button class="icon-close" id="drawerClose" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="drawer-list">
+      <button class="drawer-item featured" type="button" onclick="closeDrawer(); openSkillsModal();">
+        <span data-i18n="drawerSkillsBtn">⚡ Open Skills Matrix</span>
+        <span class="drawer-idx">22</span>
+      </button>
+      <a class="drawer-item" href="#about" onclick="closeDrawer()">
+        <span data-i18n="navAbout">About</span><span class="drawer-idx">01</span>
+      </a>
+      <a class="drawer-item" href="#skills-summary" onclick="closeDrawer()">
+        <span data-i18n="skillsCardTitle">Skills Snapshot</span><span class="drawer-idx">02</span>
+      </a>
+      <a class="drawer-item" href="#research" onclick="closeDrawer()">
+        <span data-i18n="navResearch">Research</span><span class="drawer-idx">03</span>
+      </a>
+      <a class="drawer-item" href="#work" onclick="closeDrawer()">
+        <span data-i18n="navWork">Projects</span><span class="drawer-idx">04</span>
+      </a>
+      <a class="drawer-item" href="#moments" onclick="closeDrawer()">
+        <span data-i18n="navMoments">Updates</span><span class="drawer-idx">05</span>
+      </a>
+      <a class="drawer-item" href="#contact" onclick="closeDrawer()">
+        <span data-i18n="navContact">Contact</span><span class="drawer-idx">06</span>
+      </a>
+    </div>
+    <div style="margin-top:auto; padding-top:1rem; border-top:1px solid var(--border); font-size:0.78rem; color:var(--muted);" data-i18n="drawerNote">
+      Explore the interactive Skills Matrix to track completed software modules, gaps, and next learning goals.
+    </div>
+  </aside>
 
   <main>
-    <!-- Hero -->
-    <header class="hero-container">
-      <div class="hero-info">
-        <span class="badge" data-i18n="heroBadge">Mechanical Engineering Portfolio</span>
-        <h1 data-i18n="heroName">Amirhossein Shayesteh-fard</h1>
-        <p class="subtitle" data-i18n="heroSubtitle">
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="hero-badge">
+          <span class="live-dot"></span>
+          <span data-i18n="heroBadge">MECHANICAL ENGINEERING PORTFOLIO // FINAL YEAR</span>
+        </span>
+        <h1>
+          <span data-i18n="heroFirst">Amirhossein</span>
+          <span class="accent-name" data-i18n="heroLast">Shayesteh-fard</span>
+        </h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">
           Mechanical Engineering Student | Aspiring Mechatronics Specialist
         </p>
+        <div class="hero-meta-pills">
+          <span class="meta-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+            <span data-i18n="uniShort">Shahrood University of Technology</span>
+          </span>
+          <span class="meta-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+            SolidWorks
+          </span>
+          <span class="meta-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+            PVsyst
+          </span>
+        </div>
         <div class="hero-actions">
-          <a href="mailto:amir.shayesteh40@gmail.com" class="btn-primary" data-i18n="btnEmail">Email Me</a>
-          <a href="https://www.linkedin.com/in/shayinjast" target="_blank" rel="noopener" class="btn-outline" data-i18n="btnLinkedin">LinkedIn (@shayinjast)</a>
-          <button class="btn-disabled" disabled aria-disabled="true">
+          <a href="mailto:amir.shayesteh40@gmail.com" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-9 6-9-6"></path></svg>
+            <span data-i18n="btnEmail">Email Me</span>
+          </a>
+          <a href="https://www.linkedin.com/in/shayinjast" target="_blank" rel="noopener" class="btn btn-outline">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+            <span data-i18n="btnLinkedin">LinkedIn (@shayinjast)</span>
+          </a>
+          <button type="button" class="btn btn-disabled" disabled aria-disabled="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
             <span data-i18n="btnCV">Download CV</span>
-            <span class="badge" style="padding:0.1rem 0.4rem; font-size:0.7rem; margin:0;" data-i18n="soon">Soon</span>
+            <span class="soon-chip" data-i18n="soonShort">SOON</span>
           </button>
         </div>
       </div>
 
-      <!-- Animated Robotic Arm -->
-      <div class="robot-arm-container">
-        <div class="arm-hud-ring ring-1"></div>
-        <div class="arm-hud-ring ring-2"></div>
-        <svg viewBox="0 0 400 400" width="100%" height="100%" style="overflow: visible;">
-          <!-- Telemetry data overlays -->
-          <text x="30" y="50" fill="#00d2ff" font-size="9" font-family="JetBrains Mono" opacity="0.6">SYSTEM: ACTIVE // 24.5 Hz</text>
-          <text x="30" y="65" fill="#00d2ff" font-size="9" font-family="JetBrains Mono" opacity="0.6">JOINT_1: 45.2° // JOINT_2: -28.4°</text>
-          
-          <!-- Base mount -->
-          <path d="M 160 350 L 240 350 L 225 315 L 175 315 Z" fill="rgba(0, 210, 255, 0.15)" stroke="#00d2ff" stroke-width="2.5" />
-          <circle cx="200" cy="315" r="14" fill="#070b15" stroke="#00d2ff" stroke-width="2.5" />
-
-          <g class="shoulder">
-            <!-- Segment 1 -->
-            <line x1="200" y1="290" x2="160" y2="170" stroke="#00d2ff" stroke-width="8" stroke-linecap="round" />
-            <line x1="195" y1="290" x2="155" y2="170" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round" />
-            
-            <g class="elbow">
-              <!-- Joint 2 -->
-              <circle cx="160" cy="170" r="10" fill="#070b15" stroke="#00d2ff" stroke-width="2.5" />
-              <!-- Segment 2 -->
-              <line x1="160" y1="170" x2="280" y2="110" stroke="#00d2ff" stroke-width="6" stroke-linecap="round" />
-              
-              <g class="wrist">
-                <!-- Wrist joint -->
-                <circle cx="280" cy="110" r="8" fill="#070b15" stroke="#00d2ff" stroke-width="2" />
-                <line x1="280" y1="110" x2="320" y2="85" stroke="#00d2ff" stroke-width="4" />
-                
-                <!-- Gripper assembly -->
-                <path d="M 315 80 L 325 90 L 320 95 Z" fill="#00d2ff" />
-                <g class="gripper-left">
-                  <path d="M 320 80 Q 335 65 345 75" fill="none" stroke="#00d2ff" stroke-width="2.5" stroke-linecap="round" />
-                </g>
-                <g class="gripper-right">
-                  <path d="M 325 90 Q 345 95 345 85" fill="none" stroke="#00d2ff" stroke-width="2.5" stroke-linecap="round" />
-                </g>
-              </g>
-            </g>
-          </g>
-        </svg>
+      <!-- True 3D Interactive Kinematic Robotic Arm -->
+      <div class="robot-stage" id="robotStage" data-mood="sleep">
+        <canvas id="robotCanvas" aria-label="Interactive 3D robotic arm"></canvas>
+        <div class="robot-hud-top">
+          <div class="hud-pill state-pill">
+            <span class="state-dot"></span>
+            <span id="robotStatusText">SLEEPING // IDLE</span>
+          </div>
+          <div class="hud-pill">3D IK · 4-DOF</div>
+        </div>
+        <div class="robot-hud-bottom">
+          <div class="hud-telemetry" id="robotTelemetry">J1: 0° · J2: 0° · J3: 0°</div>
+          <div class="hud-hint" data-i18n="robotHint">Move cursor here to wake it up</div>
+        </div>
       </div>
     </header>
 
-    <!-- Bento Grid -->
+    <!-- ================= BENTO GRID ================= -->
     <section class="bento-grid">
-      <!-- 1. About (Bento Span 4) -->
-      <div id="about" class="bento-card span-4">
+      <!-- 01 ABOUT -->
+      <article id="about" class="card span-4">
         <div>
-          <h2 class="bento-card-title" data-i18n="aboutTitle">About Me</h2>
-          <p style="margin-top: 1rem; color: var(--text-secondary); font-size: 0.98rem;" data-i18n="aboutText">
-            Final-year Mechanical Engineering undergraduate at Shahrood University of Technology. Preparing for a Master's degree in Mechatronics, aiming to bridge mechanical design with intelligent control and automation.
+          <div class="card-index" data-i18n="idx01">01 // ABOUT ME</div>
+          <h2 class="card-title" data-i18n="aboutTitle">Academic Profile</h2>
+          <p class="card-desc" data-i18n="aboutText">
+            Final-year Mechanical Engineering undergraduate at Shahrood University of Technology. With a background in mechanical design (SolidWorks) and solar energy simulation (PVsyst), I am currently preparing to pursue a Master’s degree in Mechatronics, aiming to bridge mechanical systems with intelligent control and automation.
           </p>
         </div>
-        <div style="border-top: 1px solid rgba(255,255,255,0.06); padding-top: 1rem; font-size: 0.88rem; color: var(--accent);">
+        <div class="edu-strip">
+          <strong data-i18n="eduDegree">B.Sc. in Mechanical Engineering</strong>
           <span data-i18n="eduUni">Shahrood University of Technology — Final Year</span>
         </div>
-      </div>
+      </article>
 
-      <!-- 2. Skills Summary (Bento Span 2 - Interactive) -->
-      <div id="skills" class="bento-card span-2" style="border-color: rgba(0, 210, 255, 0.35);">
+      <!-- 02 SKILLS SUMMARY -> Opens Interactive Milestone Matrix -->
+      <article id="skills-summary" class="card span-2" style="border-color: rgba(0, 210, 255, 0.34);">
         <div>
-          <h2 class="bento-card-title" data-i18n="skillsTitle">Skills Summary</h2>
-          <div class="skills-summary-box" style="margin-top: 1rem;">
-            <div class="summary-bar">
-              <div class="bar-label"><span>SolidWorks</span><span>76%</span></div>
-              <div class="bar-track"><div class="bar-fill" style="width: 76%;"></div></div>
-            </div>
-            <div class="summary-bar">
-              <div class="bar-label"><span>PVsyst</span><span>72%</span></div>
-              <div class="bar-track"><div class="bar-fill" style="width: 72%;"></div></div>
-            </div>
-            <div class="summary-bar">
-              <div class="bar-label"><span>MS Project</span><span>70%</span></div>
-              <div class="bar-track"><div class="bar-fill" style="width: 70%;"></div></div>
-            </div>
-          </div>
+          <div class="card-index" data-i18n="idx02">02 // SKILLS MATRIX</div>
+          <h2 class="card-title" data-i18n="skillsCardTitle">Skills Snapshot</h2>
+          <div class="summary-bars" id="summaryBars"></div>
         </div>
-        <button class="btn-outline" style="font-size: 0.8rem; padding: 0.5rem 0.8rem; width: 100%; justify-content: center;" onclick="openSkillsModal()" data-i18n="viewSkills">
-          View Skills Matrix →
+        <button type="button" class="btn btn-primary" style="width:100%; margin-top:0.4rem;" onclick="openSkillsModal()">
+          <span data-i18n="btnViewMatrix">View Skills Matrix →</span>
         </button>
-      </div>
+      </article>
 
-      <!-- 3. Research Interests (Bento Span 3 - Hazard) -->
-      <div id="research" class="bento-card span-3 hazard-card">
-        <div class="hazard-stripe"></div>
+      <!-- 03 RESEARCH INTERESTS (Animated Hazard Tape + Siren) -->
+      <article id="research" class="card span-3 hazard-card">
+        <div class="hazard-tape"></div>
         <div class="hazard-body">
-          <svg class="siren-icon" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2"><path d="M12 2a5 5 0 0 1 5 5v5h2v2h-14v-2h2v-5a5 5 0 0 1 5-5zM5 22h14v-2h-14zM12 2v-2M18 5l2-2M6 5l-2-2"></path></svg>
-          <span class="hazard-badge"><span class="hazard-dot"></span><span data-i18n="statusBuild">Under Construction</span></span>
-          <h3 data-i18n="researchTitle">Research Interests</h3>
-          <p style="font-size: 0.88rem; color: var(--text-secondary);" data-i18n="researchDesc">
-            Mechatronics, robotics, control systems, and automated mechanical simulation topics will be added here soon.
+          <div class="siren-slot"></div>
+          <span class="hazard-badge"><span class="hazard-dot"></span><span data-i18n="statusBuild">UNDER CONSTRUCTION</span></span>
+          <div class="card-index" style="margin:0;" data-i18n="idx03">03 // RESEARCH INTERESTS</div>
+          <h3 class="card-title" style="margin:0;" data-i18n="researchTitle">Research Topics</h3>
+          <p class="card-desc" data-i18n="researchDesc">
+            Academic focus areas and graduate research directions in mechatronics and robotics will be added here soon.
           </p>
         </div>
-        <div class="hazard-stripe"></div>
-      </div>
+        <div class="hazard-tape rev"></div>
+      </article>
 
-      <!-- 4. Projects & Publications (Bento Span 3 - Hazard) -->
-      <div id="work" class="bento-card span-3 hazard-card">
-        <div class="hazard-stripe"></div>
+      <!-- 04 PROJECTS & PUBLICATIONS (Animated Hazard Tape + Siren) -->
+      <article id="work" class="card span-3 hazard-card">
+        <div class="hazard-tape"></div>
         <div class="hazard-body">
-          <svg class="siren-icon" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2"><path d="M12 2a5 5 0 0 1 5 5v5h2v2h-14v-2h2v-5a5 5 0 0 1 5-5zM5 22h14v-2h-14zM12 2v-2M18 5l2-2M6 5l-2-2"></path></svg>
-          <span class="hazard-badge"><span class="hazard-dot"></span><span data-i18n="soon">Coming Soon</span></span>
-          <h3 data-i18n="workTitle">Projects & Publications</h3>
-          <p style="font-size: 0.88rem; color: var(--text-secondary);" data-i18n="projDesc">
-            CAD designs, prototypes, and research papers are being prepared and will be published shortly.
+          <div class="siren-slot"></div>
+          <span class="hazard-badge"><span class="hazard-dot"></span><span data-i18n="statusSoon">COMING SOON</span></span>
+          <div class="card-index" style="margin:0;" data-i18n="idx04">04 // PROJECTS & PAPERS</div>
+          <h3 class="card-title" style="margin:0;" data-i18n="workTitle">Projects & Publications</h3>
+          <p class="card-desc" data-i18n="workDesc">
+            CAD assemblies, simulation reports, and future research papers are being documented and will appear here shortly.
           </p>
         </div>
-        <div class="hazard-stripe"></div>
-      </div>
+        <div class="hazard-tape rev"></div>
+      </article>
 
-      <!-- 5. Contact (Bento Span 6) -->
-      <div id="contact" class="bento-card span-6">
-        <div>
-          <h2 class="bento-card-title" data-i18n="contactTitle">Contact & Networks</h2>
-          <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0.5rem 0 1rem;" data-i18n="contactText">
-            Feel free to reach out for academic collaborations or inquiries.
-          </p>
-          <div class="contact-list">
-            <a href="mailto:amir.shayesteh40@gmail.com" class="contact-item">
-              <span data-i18n="lblEmail">Email</span>: amir.shayesteh40@gmail.com
-            </a>
-            <a href="https://www.linkedin.com/in/shayinjast" target="_blank" rel="noopener" class="contact-item">
-              LinkedIn: @shayinjast
-            </a>
-            <a href="https://www.instagram.com/shayinjast" target="_blank" rel="noopener" class="contact-item">
-              Instagram: @shayinjast
-            </a>
-            <a href="https://t.me/shayinjast" target="_blank" rel="noopener" class="contact-item">
-              Telegram: @shayinjast
-            </a>
+      <!-- 05 INSTAGRAM-STYLE UPDATES FEED (Before Contact) -->
+      <article id="moments" class="card span-6">
+        <div class="feed-header">
+          <div>
+            <div class="card-index" data-i18n="idx05">05 // UPDATES & MOMENTS</div>
+            <h2 class="card-title" style="margin-bottom:0.2rem;" data-i18n="momentsTitle">Lab Log & Gallery</h2>
+            <p class="card-desc" style="font-size:0.86rem;" data-i18n="momentsSub">
+              A quiet visual feed for ongoing builds, workshops, conferences, and milestones.
+            </p>
+          </div>
+          <div class="filter-pills" id="galleryFilters">
+            <button type="button" class="filter-pill active" data-filter="all" data-i18n="fAll">All</button>
+            <button type="button" class="filter-pill" data-filter="project" data-i18n="fProject">Projects</button>
+            <button type="button" class="filter-pill" data-filter="event" data-i18n="fEvent">Events</button>
+            <button type="button" class="filter-pill" data-filter="lab" data-i18n="fLab">Lab</button>
           </div>
         </div>
-      </div>
+        <div class="ig-grid" id="igGrid"></div>
+      </article>
+
+      <!-- 06 CONTACT & NETWORKS (Fixed SVG Logos + No Email Overflow) -->
+      <article id="contact" class="card span-6">
+        <div>
+          <div class="card-index" data-i18n="idx06">06 // CONTACT & NETWORKS</div>
+          <h2 class="card-title" data-i18n="contactTitle">Let’s Connect</h2>
+          <p class="card-desc" data-i18n="contactText">
+            Feel free to reach out for academic collaborations, research discussions, or engineering inquiries.
+          </p>
+        </div>
+        <div class="contact-grid">
+          <div class="social-card">
+            <div class="social-icon-box email" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+            </div>
+            <a href="mailto:amir.shayesteh40@gmail.com" class="social-info" style="text-decoration:none;">
+              <span class="social-label" data-i18n="lblEmail">Email</span>
+              <span class="social-value">amir.shayesteh40@gmail.com</span>
+            </a>
+            <button type="button" class="copy-mini" id="copyEmailBtn" data-i18n="copyBtn">Copy</button>
+          </div>
+
+          <a href="https://www.linkedin.com/in/shayinjast" target="_blank" rel="noopener" class="social-card">
+            <div class="social-icon-box linkedin" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+            </div>
+            <div class="social-info">
+              <span class="social-label">LinkedIn</span>
+              <span class="social-value">@shayinjast</span>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/shayinjast" target="_blank" rel="noopener" class="social-card">
+            <div class="social-icon-box instagram" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+            </div>
+            <div class="social-info">
+              <span class="social-label">Instagram</span>
+              <span class="social-value">@shayinjast</span>
+            </div>
+          </a>
+
+          <a href="https://t.me/shayinjast" target="_blank" rel="noopener" class="social-card">
+            <div class="social-icon-box telegram" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"></path></svg>
+            </div>
+            <div class="social-info">
+              <span class="social-label">Telegram</span>
+              <span class="social-value">@shayinjast</span>
+            </div>
+          </a>
+        </div>
+      </article>
     </section>
   </main>
-
-  <!-- Skills Matrix Modal (Dashboard) -->
-  <div class="modal-overlay" id="skillsModal">
-    <div class="modal-container">
-      <div class="modal-header">
-        <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--accent);" data-i18n="matrixHeader">Mechatronics Skills Matrix</h2>
-        <button class="modal-close" onclick="closeSkillsModal()">×</button>
-      </div>
-      <div class="modal-body">
-        
-        <!-- Category 1: Core Mechatronics -->
-        <div>
-          <h3 class="matrix-section-title">
-            <span data-i18n="catCore">Core Mechatronics & Engineering</span>
-          </h3>
-          <div class="matrix-grid">
-            <div class="matrix-card">
-              <div class="matrix-skill-header">
-                <span class="matrix-skill-name">SolidWorks (3D CAD)</span>
-                <span class="matrix-skill-count">38 / 50 Modules (76%)</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill" style="width: 76%;"></div></div>
-              <p class="matrix-details" data-i18n="swDetails">Parts Modeling, Assemblies, Drafting, Motion Study, FEA Static Analysis.</p>
-            </div>
-            <div class="matrix-card">
-              <div class="matrix-skill-header">
-                <span class="matrix-skill-name">PVsyst (Solar Simulation)</span>
-                <span class="matrix-skill-count">18 / 25 Modules (72%)</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill" style="width: 72%;"></div></div>
-              <p class="matrix-details" data-i18n="pvDetails">Site Analysis, Shading Simulation, Grid-Tie Sizing, Loss Assessment.</p>
-            </div>
-            <div class="matrix-card">
-              <div class="matrix-skill-header">
-                <span class="matrix-skill-name">MATLAB & Simulink</span>
-                <span class="matrix-skill-count">10 / 30 Modules (33%)</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill" style="width: 33%; background: #f59e0b;"></div></div>
-              <p class="matrix-details" data-i18n="matDetails">Matrix Computation, Control System Toolbox (Ongoing / In Progress).</p>
-            </div>
-            <div class="matrix-card">
-              <div class="matrix-skill-header">
-                <span class="matrix-skill-name">Arduino & Embedded</span>
-                <span class="matrix-skill-count">8 / 20 Modules (40%)</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill" style="width: 40%; background: #f59e0b;"></div></div>
-              <p class="matrix-details" data-i18n="ardDetails">Basic I/O, PWM Control, Sensor Integration, Actuators (Ongoing).</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Category 2: PM & Productivity -->
-        <div>
-          <h3 class="matrix-section-title">
-            <span data-i18n="catPm">Project Management & Engineering Tools</span>
-          </h3>
-          <div class="matrix-grid">
-            <div class="matrix-card">
-              <div class="matrix-skill-header">
-                <span class="matrix-skill-name">Microsoft Project</span>
-                <span class="matrix-skill-count">14 / 20 Modules (70%)</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill" style="width: 70%;"></div></div>
-              <p class="matrix-details" data-i18n="mspDetails">WBS (Work Breakdown), Gantt Charts, Resource Allocation, Milestones.</p>
-            </div>
-            <div class="matrix-card">
-              <div class="matrix-skill-header">
-                <span class="matrix-skill-name">Microsoft Excel (Engineering)</span>
-                <span class="matrix-skill-count">24 / 30 Modules (80%)</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill" style="width: 80%;"></div></div>
-              <p class="matrix-details" data-i18n="xlDetails">Data Analysis, Engineering Formulas, Pivot Tables, Charting.</p>
-            </div>
-            <div class="matrix-card">
-              <div class="matrix-skill-header">
-                <span class="matrix-skill-name">MS Word & Technical Writing</span>
-                <span class="matrix-skill-count">16 / 20 Modules (80%)</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill" style="width: 80%;"></div></div>
-              <p class="matrix-details" data-i18n="wordDetails">Technical Documentation, Academic Reports, Formatting standards.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Category 3: Lateral / Unrelated Skills -->
-        <div>
-          <h3 class="matrix-section-title">
-            <span data-i18n="catLateral">Lateral & Multi-Dimensional Skills</span>
-          </h3>
-          <div class="matrix-grid">
-            <div class="matrix-card">
-              <div class="matrix-skill-header">
-                <span class="matrix-skill-name">Graphic Design & UI Basics</span>
-                <span class="matrix-skill-count">18 / 25 Modules (72%)</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill" style="width: 72%;"></div></div>
-              <p class="matrix-details" data-i18n="gdDetails">Visual Presentation, Poster Design, Portfolio Layouts, Canva/Figma.</p>
-            </div>
-            <div class="matrix-card">
-              <div class="matrix-skill-header">
-                <span class="matrix-skill-name">Video Editing & Content</span>
-                <span class="matrix-skill-count">12 / 20 Modules (60%)</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill" style="width: 60%;"></div></div>
-              <p class="matrix-details" data-i18n="vidDetails">Project Demonstrations, Concept Video Cuts, Educational Clips.</p>
-            </div>
-            <div class="matrix-card">
-              <div class="matrix-skill-header">
-                <span class="matrix-skill-name">English (Technical & Academic)</span>
-                <span class="matrix-skill-count">42 / 50 Modules (84%)</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill" style="width: 84%;"></div></div>
-              <p class="matrix-details" data-i18n="engDetails">Research Paper Reading, Technical Writing, Academic Communication.</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
 
   <footer>
     <span data-i18n="footerText">© 2026 Amirhossein Shayesteh-fard. All rights reserved.</span>
   </footer>
 
+  <!-- ================= SKILLS MATRIX MODAL ================= -->
+  <div class="modal-overlay" id="skillsModal" role="dialog" aria-modal="true" aria-labelledby="matrixTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h2 id="matrixTitle" data-i18n="matrixTitle">Mechatronics Skills & Roadmap Matrix</h2>
+          <p data-i18n="matrixSub">Stepped milestone bars showing mastered modules, gaps, and exact next starting points.</p>
+        </div>
+        <div class="modal-head-actions">
+          <button type="button" class="btn btn-outline" style="padding:0.42rem 0.78rem; font-size:0.78rem;" onclick="replayMatrixAnimations()">
+            ↻ <span data-i18n="btnReplay">Replay</span>
+          </button>
+          <button type="button" class="icon-close" onclick="closeSkillsModal()" aria-label="Close">×</button>
+        </div>
+      </div>
+
+      <div class="modal-toolbar">
+        <div class="filter-pills" id="matrixFilters">
+          <button type="button" class="filter-pill active" data-cat="all" data-i18n="mcAll">All (22)</button>
+          <button type="button" class="filter-pill" data-cat="core" data-i18n="mcCore">Core Mechatronics</button>
+          <button type="button" class="filter-pill" data-cat="pm" data-i18n="mcPm">Engineering & PM</button>
+          <button type="button" class="filter-pill" data-cat="side" data-i18n="mcSide">Side & Soft Skills</button>
+          <button type="button" class="filter-pill" data-cat="gaps" data-i18n="mcGaps">Only Gaps / 0%</button>
+        </div>
+        <div class="matrix-legend">
+          <span class="legend-item"><span class="legend-dot done"></span><span data-i18n="legDone">Learned</span></span>
+          <span class="legend-item"><span class="legend-dot next"></span><span data-i18n="legNext">Next / Start Here</span></span>
+          <span class="legend-item"><span class="legend-dot todo"></span><span data-i18n="legTodo">Not Yet</span></span>
+        </div>
+      </div>
+
+      <div class="modal-body" id="matrixBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= LIGHTBOX MODAL ================= -->
+  <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <div class="lb-card">
+      <div class="lb-media" id="lbMedia"></div>
+      <div class="lb-content">
+        <div class="lb-top">
+          <span class="hazard-badge" style="border-color:var(--cyan); color:var(--cyan); background:var(--cyan-soft);" id="lbTag">PROJECT</span>
+          <div style="display:flex; align-items:center; gap:0.65rem;">
+            <span style="font-family:var(--mono); font-size:0.74rem; color:var(--muted);" id="lbDate"></span>
+            <button type="button" class="icon-close" style="width:30px; height:30px;" onclick="closeLightbox()">×</button>
+          </div>
+        </div>
+        <h3 style="font-size:1.05rem;" id="lbTitle"></h3>
+        <p style="font-size:0.88rem; color:var(--muted);" id="lbCap"></p>
+        <div class="lb-nav">
+          <button type="button" class="btn btn-outline" style="padding:0.4rem 0.85rem; font-size:0.78rem;" onclick="shiftLightbox(-1)" data-i18n="lbPrev">← Prev</button>
+          <button type="button" class="btn btn-outline" style="padding:0.4rem 0.85rem; font-size:0.78rem;" onclick="shiftLightbox(1)" data-i18n="lbNext">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
   <script>
-    // Mobile Drawer Toggle
-    const menuToggle = document.getElementById("menuToggle");
-    const mobileDrawer = document.getElementById("mobileDrawer");
-
-    menuToggle.addEventListener("click", () => {
-      mobileDrawer.classList.toggle("open");
-      menuToggle.classList.toggle("active");
-    });
-
-    mobileDrawer.addEventListener("click", () => {
-      mobileDrawer.classList.remove("open");
-    });
-
-    // Skills Matrix Modal
-    function openSkillsModal() {
-      document.getElementById("skillsModal").classList.add("active");
-      document.body.style.overflow = "hidden";
-    }
-    function closeSkillsModal() {
-      document.getElementById("skillsModal").classList.remove("active");
-      document.body.style.overflow = "auto";
-    }
-
-    // Modal click outside to close
-    document.getElementById("skillsModal").addEventListener("click", (e) => {
-      if (e.target === document.getElementById("skillsModal")) {
-        closeSkillsModal();
+    /* =====================================================================
+       EASY EDIT #1: GALLERY POSTS (Instagram-style Feed)
+       To add a real photo:
+       1) Upload your photo into an "images" folder in your GitHub repo.
+       2) Add an item below with image: "images/my-photo.jpg", tag, date, title, caption.
+       ===================================================================== */
+    const GALLERY_POSTS = [
+      {
+        image: "", // e.g. "images/solidworks-demo.jpg"
+        tag: "project",
+        date: "2026 · TBD",
+        title: { en: "Upcoming Project Slot", fa: "جایگاه اولین پروژه" },
+        caption: {
+          en: "Space reserved for CAD renders, SolidWorks assemblies, and future mechatronics builds.",
+          fa: "این بخش برای عکس رندرهای سه‌بعدی، اسمبلی‌های سالیدورک و پروژه‌های مکاترونیکی آینده آماده شده است."
+        }
+      },
+      {
+        image: "",
+        tag: "event",
+        date: "2026 · TBD",
+        title: { en: "Conferences & Seminars", fa: "همایش‌ها و کارگاه‌ها" },
+        caption: {
+          en: "Photos and short notes from academic seminars, university exhibitions, and workshops will be posted here.",
+          fa: "گزارش تصویری و یادداشت‌های کوتاه از همایش‌های علمی، نمایشگاه‌های دانشگاهی و کارگاه‌ها اینجا قرار می‌گیرد."
+        }
+      },
+      {
+        image: "",
+        tag: "lab",
+        date: "2026 · TBD",
+        title: { en: "Lab & Learning Log", fa: "گزارش آزمایشگاه و یادگیری" },
+        caption: {
+          en: "Behind-the-scenes snapshots while learning embedded systems, MATLAB, and robotics.",
+          fa: "تصاویر پشت‌صحنه از مسیر یادگیری سیستم‌های نهفته، متلب، رباتیک و کارهای آزمایشگاهی."
+        }
       }
-    });
+    ];
 
-    // Bilingual Translations
-    const translations = {
+    /* =====================================================================
+       EASY EDIT #2: INLINE SVG FLAGS (Crisp on Windows Chrome & all OS)
+       Arabic uses the United Arab Emirates flag as requested.
+       ===================================================================== */
+    const FLAGS = {
+      en: `<svg class="flag-svg" viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="6.5"/></svg>`,
+      fa: `<svg class="flag-svg" viewBox="0 0 60 40"><rect width="60" height="13.4" fill="#239F40"/><rect y="13.4" width="60" height="13.2" fill="#FFFFFF"/><rect y="26.6" width="60" height="13.4" fill="#DA0000"/><circle cx="30" cy="20" r="3.4" fill="none" stroke="#DA0000" stroke-width="1.3"/><line x1="30" y1="15.8" x2="30" y2="24.2" stroke="#DA0000" stroke-width="1.2"/></svg>`,
+      ar: `<svg class="flag-svg" viewBox="0 0 60 40"><rect x="16" width="44" height="13.4" fill="#00732F"/><rect x="16" y="13.4" width="44" height="13.2" fill="#FFFFFF"/><rect x="16" y="26.6" width="44" height="13.4" fill="#000000"/><rect width="16" height="40" fill="#FF0000"/></svg>`,
+      de: `<svg class="flag-svg" viewBox="0 0 60 40"><rect width="60" height="13.4" fill="#000000"/><rect y="13.4" width="60" height="13.2" fill="#DD0000"/><rect y="26.6" width="60" height="13.4" fill="#FFCE00"/></svg>`,
+      zh: `<svg class="flag-svg" viewBox="0 0 60 40"><rect width="60" height="40" fill="#DE2910"/><polygon points="12,5 13.8,10.5 19.6,10.5 14.9,13.9 16.7,19.4 12,16 7.3,19.4 9.1,13.9 4.4,10.5 10.2,10.5" fill="#FFDE00"/><circle cx="24" cy="7" r="1.6" fill="#FFDE00"/><circle cx="28" cy="11.5" r="1.6" fill="#FFDE00"/><circle cx="28" cy="17.5" r="1.6" fill="#FFDE00"/><circle cx="24" cy="22" r="1.6" fill="#FFDE00"/></svg>`,
+      ru: `<svg class="flag-svg" viewBox="0 0 60 40"><rect width="60" height="13.4" fill="#FFFFFF"/><rect y="13.4" width="60" height="13.2" fill="#0039A6"/><rect y="26.6" width="60" height="13.4" fill="#D52B1E"/></svg>`
+    };
+
+    const LANGUAGES = [
+      { code: "en", label: "English", active: true },
+      { code: "fa", label: "فارسی", active: true },
+      { code: "de", label: "Deutsch", active: false },
+      { code: "ar", label: "العربية", active: false },
+      { code: "zh", label: "中文", active: false },
+      { code: "ru", label: "Русский", active: false }
+    ];
+
+    /* =====================================================================
+       EASY EDIT #3: SOFTWARE BRAND ICONS (Minimal inline SVG — never breaks)
+       ===================================================================== */
+    const LOGOS = {
+      solidworks: { bg: "linear-gradient(135deg,#e11d48,#9f1239)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9z" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" stroke="#fff" stroke-width="1.4" opacity="0.85"/><text x="12" y="10.2" fill="#fff" font-size="5.3" font-weight="800" text-anchor="middle" font-family="Inter,sans-serif">SW</text></svg>` },
+      catia: { bg: "linear-gradient(135deg,#1d4ed8,#0f2f7c)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 17L12 5l7 12H5z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="2.6" fill="#38bdf8"/></svg>` },
+      autocad: { bg: "linear-gradient(135deg,#dc2626,#7f1d1d)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 4l6.5 16h-2.8l-1.4-3.7H9.7L8.3 20H5.5L12 4zm0 5.3l-1.5 4.2h3L12 9.3z" fill="#fff"/></svg>` },
+      matlab: { bg: "linear-gradient(135deg,#0369a1,#ea580c)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 16l4.5-3 3.5-5.5L15 11l3-4 3 9-6-2-4 4-4-2H3z" fill="#fff" fill-opacity="0.92"/></svg>` },
+      ansys: { bg: "linear-gradient(135deg,#111827,#27272a)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 16H15l-3-6.5L9 19H4L12 3z" fill="#facc15"/></svg>` },
+      cpp: { bg: "linear-gradient(135deg,#1e40af,#0284c7)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2.5L20 7v10l-8 4.5L4 17V7l8-4.5z" fill="#fff" fill-opacity="0.16" stroke="#fff" stroke-width="1.4"/><text x="12" y="14.5" fill="#fff" font-size="8.2" font-weight="800" text-anchor="middle" font-family="JetBrains Mono,monospace">C++</text></svg>` },
+      python: { bg: "linear-gradient(135deg,#2563eb,#eab308)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3c-3.3 0-3 1.4-3 1.4V7h6v1H7.2S4 7.7 4 11s2.8 3.2 2.8 3.2H9V12s-.1-2 2-2h4s1.8 0 1.8-1.8V4.8S17 3 12 3z" fill="#fff"/><circle cx="10.2" cy="5.2" r="0.9" fill="#1e3a8a"/><path d="M12 21c3.3 0 3-1.4 3-1.4V17H9v-1h7.8s3.2.3 3.2-3-2.8-3.2-2.8-3.2H15V12s.1 2-2 2H9s-1.8 0-1.8 1.8v3.4S7 21 12 21z" fill="#fef08a"/><circle cx="13.8" cy="18.8" r="0.9" fill="#713f12"/></svg>` },
+      arduino: { bg: "linear-gradient(135deg,#00979d,#005f63)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7.5 15.5a3.5 3.5 0 1 1 0-7c2.4 0 3.6 3.5 4.5 3.5s2.1-3.5 4.5-3.5a3.5 3.5 0 1 1 0 7c-2.4 0-3.6-3.5-4.5-3.5s-2.1 3.5-4.5 3.5z" stroke="#fff" stroke-width="2"/><path d="M6.2 12h2.6M15.2 12h2.6M16.5 10.7v2.6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>` },
+      mcu: { bg: "linear-gradient(135deg,#0f172a,#0284c7)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="6" y="6" width="12" height="12" rx="2" stroke="#fff" stroke-width="1.8"/><rect x="9.5" y="9.5" width="5" height="5" rx="0.8" fill="#38bdf8"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>` },
+      pcb: { bg: "linear-gradient(135deg,#047857,#064e3b)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="#fff" stroke-width="1.7"/><path d="M7 9h4l2 3h4M7 15h6l2-2" stroke="#6ee7b7" stroke-width="1.6" stroke-linecap="round"/><circle cx="7" cy="9" r="1.4" fill="#fff"/><circle cx="17" cy="12" r="1.4" fill="#fff"/><circle cx="7" cy="15" r="1.4" fill="#fff"/></svg>` },
+      ros: { bg: "linear-gradient(135deg,#1e293b,#2563eb)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="1.8" fill="#fff"/><circle cx="12" cy="6.5" r="1.8" fill="#38bdf8"/><circle cx="17.5" cy="6.5" r="1.8" fill="#fff"/><circle cx="6.5" cy="12" r="1.8" fill="#38bdf8"/><circle cx="12" cy="12" r="1.8" fill="#fff"/><circle cx="17.5" cy="12" r="1.8" fill="#38bdf8"/><circle cx="6.5" cy="17.5" r="1.8" fill="#fff"/><circle cx="12" cy="17.5" r="1.8" fill="#38bdf8"/><circle cx="17.5" cy="17.5" r="1.8" fill="#fff"/></svg>` },
+      plc: { bg: "linear-gradient(135deg,#00646e,#0d9488)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h4v10H4M20 7h-4v10h4M8 12h8" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><rect x="10.2" y="9.2" width="3.6" height="5.6" fill="#99f6e4"/></svg>` },
+      pvsyst: { bg: "linear-gradient(135deg,#f59e0b,#0284c7)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="17.5" cy="6.5" r="3" fill="#fef08a"/><path d="M4 13h12l2 7H2l2-7z" fill="#fff" fill-opacity="0.2" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 13v7M3.2 16.5h13.6" stroke="#fff" stroke-width="1.3"/></svg>` },
+      excel: { bg: "linear-gradient(135deg,#15803d,#166534)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2.5" stroke="#fff" stroke-width="1.6" fill="#fff" fill-opacity="0.12"/><path d="M8.5 8l7 8M15.5 8l-7 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>` },
+      word: { bg: "linear-gradient(135deg,#1d4ed8,#1e3a8a)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2.5" stroke="#fff" stroke-width="1.6" fill="#fff" fill-opacity="0.12"/><path d="M7.5 8.5l2 7 2.5-5 2.5 5 2-7" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+      ppt: { bg: "linear-gradient(135deg,#ea580c,#b91c1c)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2.5" stroke="#fff" stroke-width="1.6" fill="#fff" fill-opacity="0.12"/><path d="M9.5 16V8h3.2a2.6 2.6 0 0 1 0 5.2H9.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+      msp: { bg: "linear-gradient(135deg,#0f766e,#115e59)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="8" height="3" rx="1" fill="#fff"/><rect x="8" y="11" width="10" height="3" rx="1" fill="#99f6e4"/><rect x="12" y="16" width="8" height="3" rx="1" fill="#fff"/></svg>` },
+      latex: { bg: "linear-gradient(135deg,#008080,#064e3b)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><text x="12" y="15.5" fill="#fff" font-size="10.2" font-weight="800" text-anchor="middle" font-family="Georgia,serif">TeX</text></svg>` },
+      git: { bg: "linear-gradient(135deg,#f97316,#1f2937)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="7" cy="6" r="2.2" stroke="#fff" stroke-width="1.8"/><circle cx="7" cy="18" r="2.2" stroke="#fff" stroke-width="1.8"/><circle cx="17" cy="9" r="2.2" stroke="#fff" stroke-width="1.8"/><path d="M7 8.2v7.6M9.2 18c4.5 0 7.8-2.2 7.8-6.8" stroke="#fff" stroke-width="1.8"/></svg>` },
+      english: { bg: "linear-gradient(135deg,#0284c7,#4f46e5)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#fff" stroke-width="1.7"/><path d="M3.5 12h17M12 3.5c2.6 2.7 2.6 14.3 0 17M12 3.5c-2.6 2.7-2.6 14.3 0 17" stroke="#fff" stroke-width="1.4"/></svg>` },
+      workshop: { bg: "linear-gradient(135deg,#d97706,#475569)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke="#fff" stroke-width="1.7"/></svg>` },
+      video: { bg: "linear-gradient(135deg,#a855f7,#ec4899)", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#fff" stroke-width="1.7"/><polygon points="10,9 16,12 10,15" fill="#fff"/></svg>` }
+    };
+
+    /* =====================================================================
+       EASY EDIT #4: REAL SKILLS DATA (Exact honest progress + gaps)
+       To mark a new milestone as learned later, just increase "done" by 1!
+       ===================================================================== */
+    const SKILLS_DATA = [
+      // === CORE MECHATRONICS ===
+      {
+        id: "solidworks", cat: "core", logo: "solidworks", name: "SolidWorks",
+        tag: { en: "3D CAD", fa: "طراحی مکانیکی" },
+        done: 4,
+        note: { en: "Solid base in 3D part modeling, assemblies & engineering drawings.", fa: "تسلط خوب روی طراحی قطعه، مونتاژ و نقشه‌کشی." },
+        steps: [
+          { en: "Sketch", fa: "Sketch" },
+          { en: "Part", fa: "Part" },
+          { en: "Assembly", fa: "Assembly" },
+          { en: "Drawing", fa: "Drawing" },
+          { en: "Sheet Metal", fa: "Sheet Metal" },
+          { en: "Weldments", fa: "Weldments" },
+          { en: "Surfacing", fa: "Surfacing" },
+          { en: "Motion", fa: "Motion" },
+          { en: "Simulation", fa: "Simulation" }
+        ]
+      },
+      {
+        id: "catia", cat: "core", logo: "catia", name: "CATIA",
+        tag: { en: "3D CAD", fa: "طراحی مکانیکی" },
+        done: 1,
+        note: { en: "Basic Sketcher experience only — never done assemblies yet.", fa: "فقط در حد محیط اسکچ کار شده؛ هنوز اسمبلی انجام نشده است." },
+        steps: [
+          { en: "Sketcher", fa: "Sketcher" },
+          { en: "Part Design", fa: "Part Design" },
+          { en: "Assembly", fa: "Assembly" },
+          { en: "Surface (GSD)", fa: "Surface (GSD)" },
+          { en: "Drafting", fa: "Drafting" },
+          { en: "DMU Kin.", fa: "DMU Kin." }
+        ]
+      },
+      {
+        id: "autocad", cat: "core", logo: "autocad", name: "AutoCAD",
+        tag: { en: "2D Drafting", fa: "ترسیم دوبعدی" },
+        done: 1,
+        note: { en: "~20% — familiar with basic drawing commands.", fa: "حدود ۲۰٪ — آشنایی در حد دستورات پایه." },
+        steps: [
+          { en: "Core Commands", fa: "دستورات پایه" },
+          { en: "Layers & Blocks", fa: "لایه و بلوک" },
+          { en: "Dimensioning", fa: "اندازه‌گذاری" },
+          { en: "Layouts & Plot", fa: "خروجی و پرینت" },
+          { en: "3D Modeling", fa: "سه‌بعدی" }
+        ]
+      },
+      {
+        id: "pvsyst", cat: "core", logo: "pvsyst", name: "PVsyst",
+        tag: { en: "Solar Energy", fa: "انرژی خورشیدی" },
+        done: 5,
+        note: { en: "Comfortable running full PV system simulations and reports.", fa: "آشنایی و توانایی کامل در کار با نرم‌افزار." },
+        steps: [
+          { en: "Site & Meteo", fa: "سایت و اقلیم" },
+          { en: "Array Setup", fa: "چیدمان آرایه" },
+          { en: "Near Shadings", fa: "سایه‌اندازی" },
+          { en: "Loss Sizing", fa: "محاسبه تلفات" },
+          { en: "Full Report", fa: "گزارش نهایی" }
+        ]
+      },
+      {
+        id: "cpp", cat: "core", logo: "cpp", name: "C / C++",
+        tag: { en: "Programming", fa: "برنامه‌نویسی" },
+        done: 4,
+        note: { en: "Core programming fundamentals mastered; pointers & embedded C next.", fa: "مبانی برنامه‌نویسی تکمیل؛ قدم بعدی اشاره‌گرها و C نهفته." },
+        steps: [
+          { en: "Variables", fa: "متغیرها" },
+          { en: "If / Loops", fa: "شرط و حلقه" },
+          { en: "Functions", fa: "توابع" },
+          { en: "Arrays", fa: "آرایه‌ها" },
+          { en: "Pointers", fa: "اشاره‌گرها" },
+          { en: "Structs & IO", fa: "ساختار و فایل" },
+          { en: "OOP", fa: "شیءگرایی" },
+          { en: "Embedded C", fa: "C نهفته" }
+        ]
+      },
+      {
+        id: "matlab", cat: "core", logo: "matlab", name: "MATLAB & Simulink",
+        tag: { en: "Control & Sim", fa: "کنترل و شبیه‌سازی" },
+        done: 0,
+        note: { en: "Key priority for M.Sc. Mechatronics & control systems.", fa: "اولویت مهم برای ارشد مکاترونیک و کنترل." },
+        steps: [
+          { en: "Matrices & Basics", fa: "مبانی و ماتریس" },
+          { en: "Plots & Scripts", fa: "نمودار و اسکریپت" },
+          { en: "Functions", fa: "توابع و عددی" },
+          { en: "Simulink", fa: "Simulink" },
+          { en: "PID & Bode", fa: "کنترل PID" },
+          { en: "Simscape", fa: "Simscape" }
+        ]
+      },
+      {
+        id: "ansys", cat: "core", logo: "ansys", name: "ANSYS Workbench",
+        tag: { en: "FEA / CFD", fa: "تحلیل المان محدود" },
+        done: 0,
+        note: { en: "Planned next for structural and modal verification.", fa: "برنامه بعدی برای تحلیل تنش، ارتعاشات و سیالات." },
+        steps: [
+          { en: "Mesh & Geom", fa: "هندسه و مش" },
+          { en: "Static Struct.", fa: "استاتیکی" },
+          { en: "Modal / Vib.", fa: "مودال و ارتعاش" },
+          { en: "Thermal", fa: "حرارتی" },
+          { en: "Fluent CFD", fa: "سیالاتی Fluent" }
+        ]
+      },
+      {
+        id: "python", cat: "core", logo: "python", name: "Python",
+        tag: { en: "Programming / AI", fa: "برنامه‌نویسی و AI" },
+        done: 0,
+        note: { en: "Useful for robotics scripting, OpenCV & data analysis.", fa: "کاربردی برای رباتیک، پردازش تصویر و هوش مصنوعی." },
+        steps: [
+          { en: "Syntax Basics", fa: "مبانی زبان" },
+          { en: "NumPy / Plot", fa: "NumPy / نمودار" },
+          { en: "OpenCV", fa: "پردازش تصویر" },
+          { en: "Robotics / AI", fa: "رباتیک و AI" }
+        ]
+      },
+      {
+        id: "arduino", cat: "core", logo: "arduino", name: "Arduino",
+        tag: { en: "Embedded", fa: "سیستم‌های نهفته" },
+        done: 0,
+        note: { en: "Fastest hands-on gateway from CAD to real mechatronics.", fa: "سریع‌ترین مسیر عملی برای ورود از مکانیک به مکاترونیک." },
+        steps: [
+          { en: "Digital/Analog", fa: "ورودی/خروجی" },
+          { en: "PWM & Motors", fa: "PWM و موتور" },
+          { en: "Sensors", fa: "سنسورها" },
+          { en: "UART/I2C/SPI", fa: "پروتکل ارتباطی" }
+        ]
+      },
+      {
+        id: "mcu", cat: "core", logo: "mcu", name: "STM32 / ESP32",
+        tag: { en: "Embedded Pro", fa: "میکروکنترلر حرفه‌ای" },
+        done: 0,
+        note: { en: "Industry-standard microcontrollers after mastering Arduino.", fa: "قدم حرفه‌ای بعدی بعد از یادگیری آردوینو." },
+        steps: [
+          { en: "GPIO & Timers", fa: "GPIO و تایمر" },
+          { en: "Interrupt/DMA", fa: "وقفه و DMA" },
+          { en: "Comms / WiFi", fa: "ارتباط و IoT" },
+          { en: "FreeRTOS", fa: "RTOS" }
+        ]
+      },
+      {
+        id: "pcb", cat: "core", logo: "pcb", name: "PCB & Circuits (Proteus / KiCad / Altium)",
+        tag: { en: "Electronics", fa: "طراحی مدار و برد" },
+        done: 0,
+        note: { en: "Start with circuit simulation in Proteus, then KiCad/Altium.", fa: "شروع با شبیه‌سازی مدار در Proteus و سپس KiCad/Altium." },
+        steps: [
+          { en: "Proteus Sim", fa: "شبیه‌سازی Proteus" },
+          { en: "Schematic", fa: "شماتیک" },
+          { en: "Footprints", fa: "فوت‌پرینت" },
+          { en: "PCB Layout", fa: "چیدمان برد" },
+          { en: "Gerber Out", fa: "خروجی Gerber" }
+        ]
+      },
+      {
+        id: "ros2", cat: "core", logo: "ros", name: "ROS 2",
+        tag: { en: "Robotics", fa: "سیستم‌عامل ربات" },
+        done: 0,
+        note: { en: "Highly valued for graduate robotics & mechatronics labs.", fa: "امتیاز خیلی مهم در آزمایشگاه‌های رباتیک ارشد." },
+        steps: [
+          { en: "Nodes & Topics", fa: "لینوکس و Topic" },
+          { en: "Services", fa: "Services/Actions" },
+          { en: "URDF & Gazebo", fa: "شبیه‌سازی Gazebo" },
+          { en: "Nav2 & Control", fa: "کنترل و ناوبری" }
+        ]
+      },
+      {
+        id: "plc", cat: "core", logo: "plc", name: "PLC (Siemens / TIA Portal)",
+        tag: { en: "Automation", fa: "اتوماسیون صنعتی" },
+        done: 0,
+        note: { en: "Essential for factory & industrial automation roles.", fa: "کلیدی برای بازار کار صنعت و اتوماسیون کارخانه‌ها." },
+        steps: [
+          { en: "Ladder Logic", fa: "منطق نردبانی" },
+          { en: "Timers/Cnt.", fa: "تایمر و کانتر" },
+          { en: "Analog & PID", fa: "آنالوگ و PID" },
+          { en: "HMI Panels", fa: "طراحی HMI" }
+        ]
+      },
+
+      // === ENGINEERING, ACADEMIC & PM TOOLS ===
+      {
+        id: "excel", cat: "pm", logo: "excel", name: "Microsoft Excel",
+        tag: { en: "Data & Analysis", fa: "تحلیل داده" },
+        done: 4,
+        note: { en: "~80% proficiency; Solver & VBA macros left to reach full mastery.", fa: "حدود ۸۰٪ مسلط؛ Solver و ماکرونویسی VBA باقی مانده است." },
+        steps: [
+          { en: "Formulas", fa: "فرمول‌های پایه" },
+          { en: "Tech Charts", fa: "نمودار فنی" },
+          { en: "XLOOKUP / If", fa: "توابع شرطی" },
+          { en: "Pivot Tables", fa: "Pivot Table" },
+          { en: "Solver & VBA", fa: "Solver و VBA" }
+        ]
+      },
+      {
+        id: "word", cat: "pm", logo: "word", name: "Microsoft Word",
+        tag: { en: "Documentation", fa: "گزارش‌نویسی" },
+        done: 4,
+        note: { en: "~80% proficiency; thesis citation tools (Zotero/EndNote) next.", fa: "حدود ۸۰٪ مسلط؛ رفرنس‌دهی خودکار با Zotero/EndNote بعدی است." },
+        steps: [
+          { en: "Styles/Layout", fa: "صفحه‌آرایی" },
+          { en: "Auto TOC/Figs", fa: "فهرست خودکار" },
+          { en: "Equations", fa: "فرمول‌نویسی" },
+          { en: "Tech Reports", fa: "گزارش رسمی" },
+          { en: "Zotero/Thesis", fa: "رفرنس‌دهی" }
+        ]
+      },
+      {
+        id: "ppt", cat: "pm", logo: "ppt", name: "Microsoft PowerPoint",
+        tag: { en: "Presentation", fa: "ارائه علمی" },
+        done: 4,
+        note: { en: "~80% proficiency; advanced motion & infographics remaining.", fa: "حدود ۸۰٪ مسلط؛ انیمیشن‌های Morph و اینفوگرافیک پیشرفته بعدی است." },
+        steps: [
+          { en: "Slide Layout", fa: "طراحی اسلاید" },
+          { en: "Diagrams", fa: "نمودار و چارت" },
+          { en: "Animations", fa: "انیمیشن‌ها" },
+          { en: "Story Flow", fa: "ارائه علمی" },
+          { en: "Morph / Info.", fa: "اینفوگرافیک" }
+        ]
+      },
+      {
+        id: "msp", cat: "pm", logo: "msp", name: "Microsoft Project",
+        tag: { en: "Project Mgmt", fa: "مدیریت پروژه" },
+        done: 0,
+        note: { en: "Status not set yet — update when ready.", fa: "سطح هنوز ثبت نشده است — هر زمان خواستی به‌روزرسانی می‌شود." },
+        steps: [
+          { en: "WBS Setup", fa: "ساختار WBS" },
+          { en: "Gantt & Links", fa: "گانت و پیش‌نیاز" },
+          { en: "Critical Path", fa: "مسیر بحرانی" },
+          { en: "Resources", fa: "تخصیص منابع" },
+          { en: "Baselines", fa: "پایش پیشرفت" }
+        ]
+      },
+      {
+        id: "latex", cat: "pm", logo: "latex", name: "LaTeX / Overleaf",
+        tag: { en: "Academic Papers", fa: "نگارش مقاله" },
+        done: 0,
+        note: { en: "Standard typesetting tool for engineering papers & CV.", fa: "ابزار استاندارد نگارش مقالات علمی و رزومه آکادمیک." },
+        steps: [
+          { en: "Math & Syntax", fa: "ساختار و فرمول" },
+          { en: "Tables & Figs", fa: "جداول و شکل" },
+          { en: "BibTeX", fa: "منابع BibTeX" },
+          { en: "Paper Templ.", fa: "قالب مقاله" }
+        ]
+      },
+      {
+        id: "git", cat: "pm", logo: "git", name: "Git & GitHub",
+        tag: { en: "Version Control", fa: "مدیریت نسخه" },
+        done: 2,
+        note: { en: "Currently learning — already hosting this live portfolio on GitHub Pages!", fa: "در حال یادگیری — همین سایت الان روی GitHub Pages فعال است." },
+        steps: [
+          { en: "Repo & Upload", fa: "مخزن و آپلود" },
+          { en: "GH Pages", fa: "GitHub Pages" },
+          { en: "Branches/PR", fa: "Branch و PR" },
+          { en: "Git CLI", fa: "ترمینال Git" },
+          { en: "Merge/Collab", fa: "کار تیمی" }
+        ]
+      },
+
+      // === SIDE & MULTI-DIMENSIONAL SKILLS ===
+      {
+        id: "english", cat: "side", logo: "english", name: "Academic & Technical English",
+        tag: { en: "Language", fa: "زبان" },
+        done: 3,
+        note: { en: "Strong comprehension & speaking; exam/formal paper writing optional next step.", fa: "درک مطلب و مکالمه قوی؛ نگارش مقاله و آزمون رسمی قدم اختیاری بعدی." },
+        steps: [
+          { en: "Paper Reading", fa: "درک مقاله" },
+          { en: "Listening", fa: "شنیداری" },
+          { en: "Speaking", fa: "مکالمه" },
+          { en: "Writing/IELTS", fa: "نگارش/آیلتس" }
+        ]
+      },
+      {
+        id: "workshop", cat: "side", logo: "workshop", name: "Workshop & Prototyping",
+        tag: { en: "Hands-on", fa: "ساخت عملی" },
+        done: 0,
+        note: { en: "Practical hardware build skills for future robot prototypes.", fa: "مهارت‌های عملی برای ساخت نمونه‌های واقعی مکاترونیکی." },
+        steps: [
+          { en: "Soldering", fa: "مولتی‌متر و لحیم" },
+          { en: "3D Printing", fa: "چاپ سه‌بعدی" },
+          { en: "Hand Tools", fa: "ابزار کارگاهی" },
+          { en: "CNC/Lathe", fa: "تراش و CNC" }
+        ]
+      },
+      {
+        id: "video", cat: "side", logo: "video", name: "Video Editing & Content",
+        tag: { en: "Creative", fa: "تدوین و محتوا" },
+        done: 2,
+        note: { en: "Experienced with CapCut & Filmora 7 for project showcases.", fa: "مسلط به CapCut و Filmora 7 برای تولید محتوا و دموی پروژه‌ها." },
+        steps: [
+          { en: "CapCut", fa: "CapCut" },
+          { en: "Filmora 7", fa: "Filmora 7" },
+          { en: "Premiere / AE", fa: "Premiere / AE" },
+          { en: "Canva / Figma", fa: "گرافیک / UI" }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       BILINGUAL UI STRINGS (EN / FA active; DE / AR / ZH / RU flagged Soon)
+       ===================================================================== */
+    const I18N = {
       en: {
         navLogo: "A. Shayesteh-fard",
+        navLogoSub: "// MECHATRONICS",
         navAbout: "About",
         navSkills: "Skills Matrix",
         navResearch: "Research",
         navWork: "Projects",
+        navMoments: "Updates",
         navContact: "Contact",
-        heroBadge: "Mechanical Engineering Portfolio",
-        heroName: "Amirhossein Shayesteh-fard",
+        drawerTitle: "// NAVIGATION & TOOLS",
+        drawerSkillsBtn: "Open Skills Matrix →",
+        drawerNote: "Open the interactive Skills Matrix to inspect mastered modules, gaps, and exact next learning steps.",
+        heroBadge: "MECHANICAL ENGINEERING PORTFOLIO // FINAL YEAR",
+        heroFirst: "Amirhossein",
+        heroLast: "Shayesteh-fard",
         heroSubtitle: "Mechanical Engineering Student | Aspiring Mechatronics Specialist",
+        uniShort: "Shahrood University of Technology",
         btnEmail: "Email Me",
         btnLinkedin: "LinkedIn (@shayinjast)",
         btnCV: "Download CV",
-        soon: "Soon",
-        aboutTitle: "About Me",
-        aboutText: "Final-year Mechanical Engineering undergraduate at Shahrood University of Technology. Preparing for a Master's degree in Mechatronics, aiming to bridge mechanical design with intelligent control and automation.",
+        soonShort: "SOON",
+        robotHint: "Move cursor here to wake it up",
+        robotHappy: "HAPPY // TRACKING",
+        robotSad: "SAD // LOST TARGET",
+        robotSleep: "SLEEPING // IDLE",
+        idx01: "01 // ABOUT ME",
+        aboutTitle: "Academic Profile",
+        aboutText: "Final-year Mechanical Engineering undergraduate at Shahrood University of Technology. With a background in mechanical design (SolidWorks) and solar energy simulation (PVsyst), I am currently preparing to pursue a Master’s degree in Mechatronics, aiming to bridge mechanical systems with intelligent control and automation.",
+        eduDegree: "B.Sc. in Mechanical Engineering",
         eduUni: "Shahrood University of Technology — Final Year",
-        skillsTitle: "Skills Summary",
-        viewSkills: "View Skills Matrix →",
-        statusBuild: "Under Construction",
-        researchTitle: "Research Interests",
-        researchDesc: "Mechatronics, robotics, control systems, and automated mechanical simulation topics will be added here soon.",
+        idx02: "02 // SKILLS MATRIX",
+        skillsCardTitle: "Skills Snapshot",
+        btnViewMatrix: "View Skills Matrix →",
+        idx03: "03 // RESEARCH INTERESTS",
+        statusBuild: "UNDER CONSTRUCTION",
+        researchTitle: "Research Topics",
+        researchDesc: "Academic focus areas and graduate research directions in mechatronics and robotics will be added here soon.",
+        idx04: "04 // PROJECTS & PAPERS",
+        statusSoon: "COMING SOON",
         workTitle: "Projects & Publications",
-        projDesc: "CAD designs, prototypes, and research papers are being prepared and will be published shortly.",
-        contactTitle: "Contact & Networks",
-        contactText: "Feel free to reach out for academic collaborations or inquiries.",
+        workDesc: "CAD assemblies, simulation reports, and future research papers are being documented and will appear here shortly.",
+        idx05: "05 // UPDATES & MOMENTS",
+        momentsTitle: "Lab Log & Gallery",
+        momentsSub: "A quiet visual feed for ongoing builds, workshops, conferences, and milestones.",
+        fAll: "All",
+        fProject: "Projects",
+        fEvent: "Events",
+        fLab: "Lab",
+        idx06: "06 // CONTACT & NETWORKS",
+        contactTitle: "Let’s Connect",
+        contactText: "Feel free to reach out for academic collaborations, research discussions, or engineering inquiries.",
         lblEmail: "Email",
-        matrixHeader: "Mechatronics Skills Matrix",
-        catCore: "Core Mechatronics & Engineering",
-        catPm: "Project Management & Engineering Tools",
-        catLateral: "Lateral & Multi-Dimensional Skills",
-        swDetails: "Parts Modeling, Assemblies, Drafting, Motion Study, FEA Static Analysis.",
-        pvDetails: "Site Analysis, Shading Simulation, Grid-Tie Sizing, Loss Assessment.",
-        matDetails: "Matrix Computation, Control System Toolbox (Ongoing / In Progress).",
-        ardDetails: "Basic I/O, PWM Control, Sensor Integration, Actuators (Ongoing).",
-        mspDetails: "WBS (Work Breakdown), Gantt Charts, Resource Allocation, Milestones.",
-        xlDetails: "Data Analysis, Engineering Formulas, Pivot Tables, Charting.",
-        wordDetails: "Technical Documentation, Academic Reports, Formatting standards.",
-        gdDetails: "Visual Presentation, Poster Design, Portfolio Layouts, Canva/Figma.",
-        vidDetails: "Project Demonstrations, Concept Video Cuts, Educational Clips.",
-        engDetails: "Research Paper Reading, Technical Writing, Academic Communication.",
-        footerText: "© 2026 Amirhossein Shayesteh-fard. All rights reserved."
+        copyBtn: "Copy",
+        copiedMsg: "Email copied to clipboard!",
+        footerText: "© 2026 Amirhossein Shayesteh-fard. All rights reserved.",
+        matrixTitle: "Mechatronics Skills & Roadmap Matrix",
+        matrixSub: "Stepped milestone bars showing mastered modules, gaps, and exact next starting points.",
+        btnReplay: "Replay",
+        mcAll: "All (22)",
+        mcCore: "Core Mechatronics",
+        mcPm: "Engineering & PM",
+        mcSide: "Side & Soft Skills",
+        mcGaps: "Only Gaps / 0%",
+        legDone: "Learned",
+        legNext: "Next / Start Here",
+        legTodo: "Not Yet",
+        catCoreHeading: "Core Mechatronics & Engineering",
+        catPmHeading: "Engineering, Academic & Project Management Tools",
+        catSideHeading: "Side & Multi-Dimensional Skills",
+        badgeStart: "START HERE",
+        badgeNext: "NEXT GAP",
+        lbPrev: "← Prev",
+        lbNext: "Next →",
+        langSoon: "language version is coming soon!"
       },
       fa: {
         navLogo: "امیرحسین شایسته‌فرد",
+        navLogoSub: "// مکاترونیک",
         navAbout: "درباره من",
         navSkills: "ماتریس مهارت‌ها",
         navResearch: "علایق پژوهشی",
         navWork: "پروژه‌ها",
+        navMoments: "گالری",
         navContact: "تماس با من",
-        heroBadge: "پورتفولیوی آکادمیک مهندسی مکانیک",
-        heroName: "امیرحسین شایسته‌فرد",
+        drawerTitle: "// منوی سریع و ابزارها",
+        drawerSkillsBtn: "باز کردن ماتریس مهارت‌ها ←",
+        drawerNote: "در ماتریس مهارت‌ها می‌توانید دقیقاً ببینید چه سرفصل‌هایی تیک خورده، کجا نقطه ضعف وجود دارد و قدم بعدی یادگیری چیست.",
+        heroBadge: "پورتفولیوی آکادمیک مهندسی مکانیک // ترم آخر",
+        heroFirst: "امیرحسین",
+        heroLast: "شایسته‌فرد",
         heroSubtitle: "دانشجوی مهندسی مکانیک | علاقه‌مند به مکاترونیک و سیستم‌های هوشمند",
+        uniShort: "دانشگاه صنعتی شاهرود",
         btnEmail: "ارسال ایمیل",
         btnLinkedin: "لینکدین (@shayinjast)",
         btnCV: "دانلود رزومه",
-        soon: "به‌زودی",
-        aboutTitle: "درباره من",
-        aboutText: "دانشجوی ترم آخر مهندسی مکانیک در دانشگاه صنعتی شاهرود هستم. در حال آماده‌سازی برای تحصیل در مقطع کارشناسی ارشد مکاترونیک با هدف تلفیق طراحی مکانیکی با سیستم‌های هوشمند و اتوماسیون.",
+        soonShort: "به‌زودی",
+        robotHint: "موس را این‌جا ببرید تا بیدار شود",
+        robotHappy: "خوشحال // دنبال‌کردن موس",
+        robotSad: "ناراحت // خارج از محدوده",
+        robotSleep: "خواب // آماده به کار",
+        idx01: "۰۱ // درباره من",
+        aboutTitle: "معرفی آکادمیک",
+        aboutText: "دانشجوی ترم آخر مهندسی مکانیک در دانشگاه صنعتی شاهرود هستم. تمرکز اصلی من بر طراحی مکانیکی (SolidWorks) و شبیه‌سازی سیستم‌های انرژی خورشیدی (PVsyst) است و در حال حاضر برای ادامه تحصیل در مقطع کارشناسی ارشد مکاترونیک آماده می‌شوم. هدف من ترکیب دانش مکانیک با سیستم‌های هوشمند و کنترل برای حل مسائل مهندسی است.",
+        eduDegree: "کارشناسی مهندسی مکانیک",
         eduUni: "دانشگاه صنعتی شاهرود — ترم آخر",
-        skillsTitle: "خلاصه مهارت‌ها",
-        viewSkills: "مشاهده ماتریس مهارت‌ها ←",
+        idx02: "۰۲ // ماتریس مهارت‌ها",
+        skillsCardTitle: "خلاصه مهارت‌ها",
+        btnViewMatrix: "مشاهده ماتریس مهارت‌ها ←",
+        idx03: "۰۳ // علایق پژوهشی",
         statusBuild: "در دست ساخت",
-        researchTitle: "علایق پژوهشی",
-        researchDesc: "مباحث مکاترونیک، رباتیک، سیستم‌های کنترل و شبیه‌سازی‌های مکانیزه به‌زودی در این بخش قرار می‌گیرند.",
+        researchTitle: "محورهای پژوهشی",
+        researchDesc: "موضوعات و محورهای پژوهشی در زمینه مکاترونیک و رباتیک به‌زودی در این بخش قرار می‌گیرند.",
+        idx04: "۰۴ // پروژه‌ها و مقالات",
+        statusSoon: "به‌زودی",
         workTitle: "پروژه‌ها و مقالات",
-        projDesc: "طراحی‌های CAD، نمونه‌های اولیه مکاترونیکی و مقالات پژوهشی در حال آماده‌سازی هستند.",
-        contactTitle: "راه‌های ارتباطی",
-        contactText: "برای همکاری‌های پژوهشی، ارتباطات آکادمیک و تبادل نظر مهندسی می‌توانید با من در ارتباط باشید.",
+        workDesc: "طراحی‌های سه‌بعدی، گزارش‌های شبیه‌سازی و مقالات علمی آینده در حال آماده‌سازی هستند و به‌زودی منتشر می‌شوند.",
+        idx05: "۰۵ // گزارش‌ها و لحظه‌ها",
+        momentsTitle: "گالری پروژه‌ها و رویدادها",
+        momentsSub: "فضایی به سبک اینستاگرام (بدون لایک و کامنت) برای ثبت روند پروژه‌ها، همایش‌ها و کارگاه‌ها.",
+        fAll: "همه",
+        fProject: "پروژه‌ها",
+        fEvent: "همایش‌ها",
+        fLab: "آزمایشگاه",
+        idx06: "۰۶ // راه‌های ارتباطی",
+        contactTitle: "ارتباط با من",
+        contactText: "برای همکاری‌های پژوهشی، ارتباطات آکادمیک و تبادل نظر مهندسی می‌توانید از طریق ایمیل یا شبکه‌های اجتماعی زیر در ارتباط باشید.",
         lblEmail: "ایمیل",
-        matrixHeader: "ماتریس مهارت‌های مکاترونیک",
-        catCore: "مهندسی و هسته مکاترونیک",
-        catPm: "مدیریت پروژه و ابزارهای مهندسی",
-        catLateral: "مهارت‌های جانبی و چندبعدی",
-        swDetails: "مدل‌سازی قطعات، اسمبلی، نقشه‌کشی، مطالعه حرکتی (Motion) و تحلیل تنش استاتیکی FEA.",
-        pvDetails: "تحلیل سایت، شبیه‌سازی سایه‌اندازی، ابعاددهی سیستم‌های متصل به شبکه و تخمین تلفات.",
-        matDetails: "محاسبات ماتریسی، ابزار کنترل سیستم (در حال یادگیری / در حال تکمیل).",
-        ardDetails: "ورودی/خروجی پایه، کنترل PWM، راه‌اندازی سنسورها و عملگرها (در حال تکمیل).",
-        mspDetails: "ساختار شکست کار (WBS)، نمودار گانت، تخصیص منابع و نقاط عطف پروژه.",
-        xlDetails: "تحلیل داده‌ها، فرمول‌های مهندسی، جدول‌های محوری (Pivot) و رسم نمودارهای فنی.",
-        wordDetails: "مستندسازی فنی، گزارش‌های آکادمیک و رعایت استانداردهای قالب‌بندی.",
-        gdDetails: "ارائه‌های بصری، طراحی پوسترها، چیدمان پورتفولیو و کار با Canva/Figma.",
-        vidDetails: "دموهای ویدیویی پروژه‌ها، تدوین ویدیوهای مفهومی و کلیپ‌های آموزشی.",
-        engDetails: "مطالعه مقالات علمی، نگارش متون تخصصی و ارتباطات دانشگاهی.",
-        footerText: "© ۱۴۰۵ امیرحسین شایسته‌فرد. تمامی حقوق محفوظ است."
+        copyBtn: "کپی",
+        copiedMsg: "آدرس ایمیل کپی شد!",
+        footerText: "© ۱۴۰۵ امیرحسین شایسته‌فرد. تمامی حقوق محفوظ است.",
+        matrixTitle: "ماتریس مهارت‌ها و نقشه راه مکاترونیک",
+        matrixSub: "نوار پیشرفت پله‌ای برای نمایش دقیق بخش‌های بلدشده، نقاط ضعف و اولین قدم برای هر نرم‌افزار.",
+        btnReplay: "پخش مجدد",
+        mcAll: "همه (۲۲)",
+        mcCore: "هسته مکاترونیک",
+        mcPm: "مهندسی و مدیریت پروژه",
+        mcSide: "مهارت‌های جانبی",
+        mcGaps: "فقط نقاط ضعف / ۰٪",
+        legDone: "بلدم",
+        legNext: "قدم بعدی / شروع از اینجا",
+        legTodo: "هنوز نه",
+        catCoreHeading: "هسته اصلی مهندسی مکاترونیک",
+        catPmHeading: "ابزارهای مهندسی، آکادمیک و مدیریت پروژه",
+        catSideHeading: "مهارت‌های جانبی و چندبعدی",
+        badgeStart: "شروع از اینجا",
+        badgeNext: "قدم بعدی",
+        lbPrev: "→ قبلی",
+        lbNext: "بعدی ←",
+        langSoon: "به‌زودی به سایت اضافه می‌شود!"
       }
     };
 
     let currentLang = "en";
-    const toggleBtn = document.getElementById("langToggle");
+    let activeMatrixCat = "all";
+    let activeGalleryFilter = "all";
+    let lbIndex = 0;
 
-    toggleBtn.addEventListener("click", () => {
-      currentLang = currentLang === "en" ? "fa" : "en";
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = currentLang === "fa" ? "rtl" : "ltr";
-      document.body.classList.toggle("rtl", currentLang === "fa");
-      toggleBtn.textContent = currentLang === "en" ? "فارسی" : "English";
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    /* ================= SIREN SVGs ================= */
+    const sirenMarkup = `
+      <svg class="siren-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <line class="siren-ray" x1="32" y1="6" x2="32" y2="14" stroke-width="3.4" stroke-linecap="round"></line>
+        <line class="siren-ray alt" x1="12" y1="16" x2="18" y2="21" stroke-width="3.4" stroke-linecap="round"></line>
+        <line class="siren-ray" x1="52" y1="16" x2="46" y2="21" stroke-width="3.4" stroke-linecap="round"></line>
+        <line class="siren-ray alt" x1="6" y1="33" x2="14" y2="33" stroke-width="3.4" stroke-linecap="round"></line>
+        <line class="siren-ray" x1="58" y1="33" x2="50" y2="33" stroke-width="3.4" stroke-linecap="round"></line>
+        <circle class="siren-glow" cx="32" cy="34" r="16"></circle>
+        <path class="siren-dome" d="M18 44V33A14 14 0 0 1 46 33V44H18Z" stroke="#0b0f18" stroke-width="2.5" stroke-linejoin="round"></path>
+        <path d="M23 33A9 9 0 0 1 32 24" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0.85"></path>
+        <rect x="13" y="44" width="38" height="7" rx="2.5" fill="#1e293b" stroke="#0b0f18" stroke-width="2"></rect>
+        <rect x="19" y="46.5" width="26" height="2" rx="1" fill="#facc15"></rect>
+        <rect x="10" y="51" width="44" height="5" rx="2" fill="#0f172a"></rect>
+      </svg>`;
+    document.querySelectorAll(".siren-slot").forEach(s => s.innerHTML = sirenMarkup);
+
+    /* ================= LANGUAGE SWITCHER ================= */
+    const langDropdown = document.getElementById("langDropdown");
+    const langTrigger = document.getElementById("langTrigger");
+    const langMenu = document.getElementById("langMenu");
+
+    function renderLangMenu() {
+      document.getElementById("currentFlag").innerHTML = FLAGS[currentLang];
+      document.getElementById("currentLangCode").textContent = currentLang.toUpperCase();
+      langMenu.innerHTML = LANGUAGES.map(l => `
+        <button type="button" class="lang-option ${l.code === currentLang ? 'active' : ''} ${l.active ? '' : 'soon'}" data-lang="${l.code}">
+          <span class="lang-option-left">${FLAGS[l.code]}<span>${l.label}</span></span>
+          ${l.active ? (l.code === currentLang ? '<span style="color:var(--mint);font-size:0.75rem;">✓</span>' : '') : '<span class="soon-chip">SOON</span>'}
+        </button>
+      `).join("");
+
+      langMenu.querySelectorAll(".lang-option").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const code = btn.dataset.lang;
+          const info = LANGUAGES.find(x => x.code === code);
+          langDropdown.classList.remove("open");
+          if (!info.active) {
+            showToast(currentLang === "fa" ? `نسخه ${info.label} ${t("langSoon")}` : `${info.label} ${t("langSoon")}`);
+            return;
+          }
+          setLanguage(code);
+        });
+      });
+    }
+
+    langTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = langDropdown.classList.toggle("open");
+      langTrigger.setAttribute("aria-expanded", String(isOpen));
+    });
+    document.addEventListener("click", () => langDropdown.classList.remove("open"));
+
+    function setLanguage(code) {
+      currentLang = code;
+      document.documentElement.lang = code;
+      document.documentElement.dir = code === "fa" ? "rtl" : "ltr";
+      document.body.classList.toggle("rtl", code === "fa");
 
       document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (translations[currentLang][key]) {
-          el.textContent = translations[currentLang][key];
-        }
+        const k = el.getAttribute("data-i18n");
+        if (I18N[code][k]) el.textContent = I18N[code][k];
+      });
+
+      renderLangMenu();
+      renderSummaryBars();
+      renderGallery();
+      if (document.getElementById("skillsModal").classList.contains("open")) {
+        renderSkillsMatrix();
+      }
+      updateRobotMoodLabel();
+    }
+
+    /* ================= DRAWER ================= */
+    const drawer = document.getElementById("drawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    function openDrawer() {
+      drawer.classList.add("open");
+      drawerBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeDrawer() {
+      drawer.classList.remove("open");
+      drawerBackdrop.classList.remove("open");
+      if (!document.getElementById("skillsModal").classList.contains("open")) {
+        document.body.style.overflow = "";
+      }
+    }
+    document.getElementById("hamburgerBtn").addEventListener("click", openDrawer);
+    document.getElementById("drawerClose").addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+
+    /* ================= COPY EMAIL ================= */
+    document.getElementById("copyEmailBtn").addEventListener("click", async () => {
+      const addr = "amir.shayesteh40@gmail.com";
+      try {
+        await navigator.clipboard.writeText(addr);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = addr;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      showToast(t("copiedMsg"));
+    });
+
+    /* ================= BENTO SUMMARY BARS ================= */
+    function renderSummaryBars() {
+      const topIds = ["solidworks", "pvsyst", "cpp", "autocad"];
+      const box = document.getElementById("summaryBars");
+      box.innerHTML = topIds.map(id => {
+        const s = SKILLS_DATA.find(x => x.id === id);
+        const pct = Math.round((s.done / s.steps.length) * 100);
+        const lg = LOGOS[s.logo];
+        return `
+          <div class="sum-item">
+            <div class="sum-top">
+              <span class="sum-name">
+                <span style="width:18px;height:18px;border-radius:5px;display:inline-grid;place-items:center;background:${lg.bg};overflow:hidden;">
+                  <span style="transform:scale(0.62);display:grid;place-items:center;">${lg.svg}</span>
+                </span>
+                <span>${s.name}</span>
+              </span>
+              <span class="sum-pct">${pct}%</span>
+            </div>
+            <div class="sum-track"><div class="sum-fill" style="width:${pct}%"></div></div>
+          </div>`;
+      }).join("");
+    }
+
+    /* ================= SKILLS MATRIX (STEPPED ANIMATED MILESTONES) ================= */
+    let animTimers = [];
+    function clearAnimTimers() {
+      animTimers.forEach(id => clearTimeout(id));
+      animTimers = [];
+    }
+
+    function openSkillsModal() {
+      document.getElementById("skillsModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+      renderSkillsMatrix();
+    }
+
+    function closeSkillsModal() {
+      clearAnimTimers();
+      document.getElementById("skillsModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("skillsModal").addEventListener("click", (e) => {
+      if (e.target.id === "skillsModal") closeSkillsModal();
+    });
+
+    document.querySelectorAll("#matrixFilters .filter-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#matrixFilters .filter-pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        activeMatrixCat = pill.dataset.cat;
+        renderSkillsMatrix();
       });
     });
+
+    function buildSkillCardHTML(skill) {
+      const n = skill.steps.length;
+      const done = skill.done;
+      const pct = Math.round((done / n) * 100);
+      const isZero = done === 0;
+      const isFull = done === n;
+      const lg = LOGOS[skill.logo] || LOGOS.solidworks;
+      const minW = Math.max(100, n * 96);
+
+      const stepsHTML = skill.steps.map((st, idx) => {
+        const label = st[currentLang] || st.en;
+        const isDoneTarget = idx < done;
+        const isNext = idx === done;
+        const badgeText = isNext ? (isZero ? t("badgeStart") : t("badgeNext")) : "";
+        return `
+          <div class="ms-step ${isDoneTarget ? 'is-done-target' : ''} ${isNext ? 'is-next-target' : ''}" data-idx="${idx}">
+            <span class="ms-badge">${badgeText}</span>
+            <span class="ms-text">${label}</span>
+            <span class="ms-icon" aria-hidden="true">${isDoneTarget ? '✓' : ''}</span>
+          </div>`;
+      }).join("");
+
+      const dividersHTML = skill.steps.map(() => `<span></span>`).join("");
+
+      let footLeft = "";
+      let footRight = "";
+      if (isFull) {
+        footLeft = `<span class="done-note">✓ ${currentLang === "fa" ? "تمام سرفصل‌های اصلی تکمیل شده‌اند" : "All core modules completed"}</span>`;
+        footRight = `<span>${done} / ${n}</span>`;
+      } else if (isZero) {
+        const firstStep = skill.steps[0][currentLang] || skill.steps[0].en;
+        footLeft = `<span class="gap-note">● ${currentLang === "fa" ? `اولین قدم برای شروع: ${firstStep}` : `First step to start: ${firstStep}`}</span>`;
+        footRight = `<span>${currentLang === "fa" ? `${n} سرفصل باقی‌مانده` : `${n} modules remaining`}</span>`;
+      } else {
+        const nextStep = skill.steps[done][currentLang] || skill.steps[done].en;
+        const rem = n - done;
+        footLeft = `<span class="gap-note">● ${currentLang === "fa" ? `نقطه ضعف / قدم بعدی: ${nextStep} (${rem} بخش مانده)` : `Next gap to tackle: ${nextStep} (${rem} remaining)`}</span>`;
+        footRight = `<span class="done-note">✓ ${done} / ${n}</span>`;
+      }
+
+      return `
+        <div class="skill-row-card ${isZero ? 'zero' : ''}" data-skill="${skill.id}" data-done="${done}" data-total="${n}">
+          <div class="skill-row-top">
+            <div class="skill-identity">
+              <div class="sw-logo" style="background:${lg.bg};">${lg.svg}</div>
+              <div>
+                <div class="skill-name-line">
+                  <span class="skill-name">${skill.name}</span>
+                  <span class="skill-cat-tag">${skill.tag[currentLang]}</span>
+                </div>
+                <div class="skill-subnote">${skill.note[currentLang]}</div>
+              </div>
+            </div>
+            <div class="skill-stats">
+              <span class="skill-pct-pill ${isZero ? 'zero' : ''} ${isFull ? 'full' : ''}">${done}/${n} · ${pct}%</span>
+            </div>
+          </div>
+
+          <div class="milestone-scroll">
+            <div class="milestone-inner" style="min-width:${minW}px;">
+              <div class="ms-labels" style="grid-template-columns:repeat(${n}, minmax(0, 1fr));">
+                ${stepsHTML}
+              </div>
+              <div class="ms-track">
+                <div class="ms-fill"></div>
+                <div class="ms-dividers" style="grid-template-columns:repeat(${n}, minmax(0, 1fr));">
+                  ${dividersHTML}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ms-foot">
+            ${footLeft}
+            ${footRight}
+          </div>
+        </div>`;
+    }
+
+    function renderSkillsMatrix() {
+      clearAnimTimers();
+      const body = document.getElementById("matrixBody");
+      const groups = [
+        { key: "core", title: t("catCoreHeading") },
+        { key: "pm", title: t("catPmHeading") },
+        { key: "side", title: t("catSideHeading") }
+      ];
+
+      let html = "";
+      groups.forEach(g => {
+        if (activeMatrixCat !== "all" && activeMatrixCat !== "gaps" && activeMatrixCat !== g.key) return;
+        const items = SKILLS_DATA.filter(s => {
+          if (s.cat !== g.key) return false;
+          if (activeMatrixCat === "gaps") return s.done < s.steps.length;
+          return true;
+        });
+        if (!items.length) return;
+        html += `
+          <section>
+            <div class="matrix-group-head">
+              <h3>${g.title}</h3>
+              <span class="matrix-group-count">${items.length}</span>
+            </div>
+            <div class="matrix-list">${items.map(buildSkillCardHTML).join("")}</div>
+          </section>`;
+      });
+
+      body.innerHTML = html;
+      requestAnimationFrame(() => requestAnimationFrame(animateAllSkillBars));
+    }
+
+    function animateAllSkillBars() {
+      clearAnimTimers();
+      const cards = document.querySelectorAll("#matrixBody .skill-row-card");
+      cards.forEach((card, cardIdx) => {
+        const done = parseInt(card.dataset.done, 10);
+        const total = parseInt(card.dataset.total, 10);
+        const fill = card.querySelector(".ms-fill");
+        const stepEls = card.querySelectorAll(".ms-step");
+
+        // Reset before sweeping
+        fill.style.transition = "none";
+        fill.style.width = "0%";
+        stepEls.forEach(el => el.classList.remove("ticked", "next-active"));
+        void fill.offsetWidth;
+
+        const baseDelay = Math.min(cardIdx * 75, 420);
+        const targetPct = (done / total) * 100;
+
+        animTimers.push(setTimeout(() => {
+          fill.style.transition = "width 1.05s cubic-bezier(0.22, 1, 0.36, 1)";
+          fill.style.width = `${targetPct.toFixed(2)}%`;
+
+          // Tick off each mastered module in sync as the glowing bar passes it
+          for (let i = 0; i < done; i++) {
+            const delay = done === 0 ? 0 : Math.round(((i + 0.55) / done) * 820) + 120;
+            animTimers.push(setTimeout(() => {
+              if (stepEls[i]) stepEls[i].classList.add("ticked");
+            }, delay));
+          }
+
+          // Light up the exact unticked node where the bar stopped (or index 0 for 0%)
+          if (done < total) {
+            const nextDelay = done === 0 ? 220 : 1020;
+            animTimers.push(setTimeout(() => {
+              if (stepEls[done]) stepEls[done].classList.add("next-active");
+            }, nextDelay));
+          }
+        }, baseDelay));
+      });
+    }
+
+    function replayMatrixAnimations() {
+      animateAllSkillBars();
+    }
+
+    /* ================= INSTAGRAM-STYLE GALLERY ================= */
+    function getFilteredPosts() {
+      if (activeGalleryFilter === "all") return GALLERY_POSTS;
+      return GALLERY_POSTS.filter(p => p.tag === activeGalleryFilter);
+    }
+
+    function tagLabel(tag) {
+      const map = {
+        project: { en: "PROJECT", fa: "پروژه" },
+        event: { en: "EVENT", fa: "همایش" },
+        lab: { en: "LAB", fa: "آزمایشگاه" }
+      };
+      return (map[tag] && map[tag][currentLang]) || tag.toUpperCase();
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById("igGrid");
+      const list = getFilteredPosts();
+      grid.innerHTML = list.map((p, idx) => `
+        <button type="button" class="ig-tile" onclick="openLightbox(${idx})">
+          <span class="ig-tag">${tagLabel(p.tag)}</span>
+          ${p.image
+            ? `<img src="${p.image}" alt="${p.title[currentLang]}" loading="lazy" />
+               <div class="ig-overlay">
+                 <span class="ig-overlay-date">${p.date}</span>
+                 <span class="ig-overlay-cap">${p.caption[currentLang]}</span>
+               </div>`
+            : `<div class="ig-placeholder">
+                 <div class="ig-placeholder-icon">
+                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg>
+                 </div>
+                 <strong>${p.title[currentLang]}</strong>
+                 <span>${p.date}</span>
+               </div>
+               <div class="ig-overlay">
+                 <span class="ig-overlay-date">${p.date}</span>
+                 <span class="ig-overlay-cap">${p.caption[currentLang]}</span>
+               </div>`
+          }
+        </button>`).join("");
+    }
+
+    document.querySelectorAll("#galleryFilters .filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#galleryFilters .filter-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeGalleryFilter = btn.dataset.filter;
+        renderGallery();
+      });
+    });
+
+    function openLightbox(idx) {
+      const list = getFilteredPosts();
+      if (!list.length) return;
+      lbIndex = (idx + list.length) % list.length;
+      const p = list[lbIndex];
+      document.getElementById("lbTag").textContent = tagLabel(p.tag);
+      document.getElementById("lbDate").textContent = p.date;
+      document.getElementById("lbTitle").textContent = p.title[currentLang];
+      document.getElementById("lbCap").textContent = p.caption[currentLang];
+      const media = document.getElementById("lbMedia");
+      media.innerHTML = p.image
+        ? `<img src="${p.image}" alt="${p.title[currentLang]}" />`
+        : `<div class="ig-placeholder" style="min-height:240px;">
+             <div class="ig-placeholder-icon" style="width:60px;height:60px;">
+               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg>
+             </div>
+             <strong>${p.title[currentLang]}</strong>
+             <span>${currentLang === "fa" ? "برای آپلود عکس واقعی، فایل را در پوشه images گیت‌هاب قرار داده و در GALLERY_POSTS معرفی کنید." : "To add a real photo, upload it into an images/ folder in GitHub and link it inside GALLERY_POSTS."}</span>
+           </div>`;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function shiftLightbox(delta) {
+      openLightbox(lbIndex + delta);
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeSkillsModal();
+        closeLightbox();
+        closeDrawer();
+        langDropdown.classList.remove("open");
+      }
+    });
+
+    /* =====================================================================
+       TRUE 3D ARTICULATED ROBOTIC ARM (Pure JS Canvas + Analytical 3D IK)
+       - Spring-damped joint dynamics + strict angle/floor constraints
+       - Happy & tracking cursor on hover / touch
+       - Sad on mouse leave -> Sleeping with Zzz particles
+       ===================================================================== */
+    const robotStage = document.getElementById("robotStage");
+    const canvas = document.getElementById("robotCanvas");
+    const ctx = canvas.getContext("2d");
+    const telemetryEl = document.getElementById("robotTelemetry");
+    const statusTextEl = document.getElementById("robotStatusText");
+
+    let mood = "sleep"; // "happy" | "sad" | "sleep"
+    let hovering = false;
+    let leaveTimer = 0;
+    let pointerNX = 0; // -1..1
+    let pointerNY = 0; // -1..1
+    let happyPulse = 0;
+    let blinkTimer = 2.6;
+    let blinking = false;
+    let globalTime = 0;
+
+    // Robot physical dimensions (3D world units)
+    const BASE_Y = 0.68;
+    const L1 = 1.68; // upper arm
+    const L2 = 1.48; // forearm
+
+    // Joint state (spring-damper physics)
+    const joints = {
+      yaw: 0.2, vyaw: 0,      // base rotation
+      q1: 0.72, vq1: 0,       // shoulder elevation (rad)
+      q2: -2.18, vq2: 0,      // elbow relative bend (rad, negative = elbow-up bend)
+      q3: -0.68, vq3: 0,      // wrist pitch relative
+      grip: 0.15, vgrip: 0    // gripper openness 0..1
+    };
+
+    const zParticles = [
+      { life: 0.0, offset: 0.0 },
+      { life: 0.35, offset: 0.18 },
+      { life: 0.7, offset: -0.1 }
+    ];
+
+    function updateRobotMoodLabel() {
+      robotStage.dataset.mood = mood;
+      if (mood === "happy") statusTextEl.textContent = t("robotHappy");
+      else if (mood === "sad") statusTextEl.textContent = t("robotSad");
+      else statusTextEl.textContent = t("robotSleep");
+    }
+
+    function onPointerActivate(clientX, clientY) {
+      const r = canvas.getBoundingClientRect();
+      pointerNX = Math.max(-1, Math.min(1, ((clientX - r.left) / r.width) * 2 - 1));
+      pointerNY = Math.max(-1, Math.min(1, ((clientY - r.top) / r.height) * 2 - 1));
+      if (!hovering) {
+        happyPulse = 1.0; // joyful wake-up twitch
+      }
+      hovering = true;
+      leaveTimer = 0;
+      if (mood !== "happy") {
+        mood = "happy";
+        updateRobotMoodLabel();
+      }
+    }
+
+    function onPointerLeave() {
+      hovering = false;
+      if (mood === "happy") {
+        mood = "sad";
+        leaveTimer = 0;
+        updateRobotMoodLabel();
+      }
+    }
+
+    robotStage.addEventListener("pointerenter", (e) => onPointerActivate(e.clientX, e.clientY));
+    robotStage.addEventListener("pointermove", (e) => onPointerActivate(e.clientX, e.clientY));
+    robotStage.addEventListener("pointerleave", onPointerLeave);
+    robotStage.addEventListener("pointerdown", (e) => onPointerActivate(e.clientX, e.clientY));
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(rect.width * dpr));
+      canvas.height = Math.max(1, Math.round(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+    function solveTargetJoints() {
+      if (mood === "happy") {
+        // Map normalized cursor to a 3D target point in front of the robot
+        const tx = pointerNX * 2.15;
+        const tz = 1.55 + (1 - Math.abs(pointerNX)) * 0.45 - pointerNY * 0.3;
+        const ty = clamp(1.95 - pointerNY * 1.15, 0.72, 3.05);
+
+        // Waist yaw constraint [-1.35, 1.35] rad
+        const yawTarget = clamp(Math.atan2(tx, tz), -1.35, 1.35);
+
+        // Planar reach distance clamped dynamically within [0.85, L1+L2-0.18]
+        const horiz = Math.hypot(tx, tz);
+        const dr = clamp(horiz, 0.85, 2.75);
+        const dh = ty - BASE_Y;
+        const dMax = L1 + L2 - 0.16;
+        const d = clamp(Math.hypot(dr, dh), 0.72, dMax);
+        const scale = d / Math.max(0.001, Math.hypot(dr, dh));
+        const cr = dr * scale;
+        const ch = dh * scale;
+
+        // Analytical 2-link IK (elbow-up)
+        const alpha = Math.atan2(ch, cr);
+        const cosBeta = clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1);
+        const beta = Math.acos(cosBeta);
+        const q1 = clamp(alpha + beta, 0.32, 2.28);
+
+        const cosGamma = clamp((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2), -1, 1);
+        const q2 = clamp(-(Math.PI - Math.acos(cosGamma)), -2.55, -0.25);
+
+        // Wrist aims gently toward cursor vertical pitch
+        const phiFore = q1 + q2;
+        const desiredWorldPitch = clamp(-pointerNY * 0.48 + 0.08 + Math.sin(globalTime * 4) * 0.025, -0.65, 0.75);
+        const q3 = clamp(desiredWorldPitch - phiFore, -1.25, 1.35);
+
+        const gripWave = 0.58 + Math.sin(globalTime * 4.5) * 0.1 + happyPulse * 0.3;
+        return { yaw: yawTarget, q1, q2, q3, grip: clamp(gripWave, 0.2, 1.0) };
+      }
+
+      if (mood === "sad") {
+        return {
+          yaw: 0.22 + Math.sin(globalTime * 2.2) * 0.06,
+          q1: 0.88,
+          q2: -2.02,
+          q3: -0.92,
+          grip: 0.08
+        };
+      }
+
+      // Sleeping pose with subtle slow breathing cycle
+      const breath = Math.sin(globalTime * 1.45);
+      return {
+        yaw: 0.28 + breath * 0.02,
+        q1: 0.68 + breath * 0.032,
+        q2: -2.28 - breath * 0.025,
+        q3: -0.82 + breath * 0.04,
+        grip: 0.02
+      };
+    }
+
+    // 3D Camera & projection helpers
+    let camYaw = 0.48;
+    const camPitch = 0.38;
+    function project3D(p, w, h) {
+      const cy = Math.cos(camYaw), sy = Math.sin(camYaw);
+      const cp = Math.cos(camPitch), sp = Math.sin(camPitch);
+
+      // Rotate around Y
+      const x1 = p.x * cy - p.z * sy;
+      const z1 = p.x * sy + p.z * cy;
+      const y1 = p.y - 1.25;
+
+      // Tilt pitch around X
+      const y2 = y1 * cp - z1 * sp;
+      const z2 = y1 * sp + z1 * cp + 6.9;
+
+      const fov = Math.min(w, h) * 1.18;
+      const scale = fov / Math.max(1.2, z2);
+      return {
+        x: w * 0.5 + x1 * scale,
+        y: h * 0.54 - y2 * scale,
+        z: z2,
+        s: scale
+      };
+    }
+
+    function armLocalToWorld(r, y, yaw) {
+      return {
+        x: Math.sin(yaw) * r,
+        y: y,
+        z: Math.cos(yaw) * r
+      };
+    }
+
+    function draw3DSegment(pA, pB, rA, rB, accentColor) {
+      const dx = pB.x - pA.x;
+      const dy = pB.y - pA.y;
+      const len = Math.hypot(dx, dy);
+      if (len < 0.01) return;
+      const ang = Math.atan2(dy, dx);
+
+      ctx.save();
+      ctx.translate(pA.x, pA.y);
+      ctx.rotate(ang);
+
+      // Tapered metallic arm housing
+      ctx.beginPath();
+      ctx.moveTo(0, -rA);
+      ctx.lineTo(len, -rB);
+      ctx.arc(len, 0, rB, -Math.PI / 2, Math.PI / 2);
+      ctx.lineTo(0, rA);
+      ctx.arc(0, 0, rA, Math.PI / 2, -Math.PI / 2);
+      ctx.closePath();
+
+      const grad = ctx.createLinearGradient(0, -rA, 0, rA);
+      grad.addColorStop(0, "#475569");
+      grad.addColorStop(0.28, "#26354d");
+      grad.addColorStop(0.75, "#111b2e");
+      grad.addColorStop(1, "#0b1220");
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "rgba(148, 197, 255, 0.36)";
+      ctx.stroke();
+
+      // Glowing recessed conduit strip along segment centerline
+      ctx.beginPath();
+      ctx.moveTo(rA * 0.75, 0);
+      ctx.lineTo(len - rB * 0.75, 0);
+      ctx.lineWidth = Math.max(2, rB * 0.22);
+      ctx.lineCap = "round";
+      ctx.strokeStyle = accentColor;
+      ctx.shadowColor = accentColor;
+      ctx.shadowBlur = 10;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Specular metallic highlight ridge
+      ctx.beginPath();
+      ctx.moveTo(rA * 0.6, -rA * 0.56);
+      ctx.lineTo(len - rB * 0.6, -rB * 0.56);
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = "rgba(226, 232, 240, 0.26)";
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function draw3DJointHub(pt, rad, accentColor) {
+      const grad = ctx.createRadialGradient(pt.x - rad * 0.3, pt.y - rad * 0.3, rad * 0.1, pt.x, pt.y, rad);
+      grad.addColorStop(0, "#64748b");
+      grad.addColorStop(0.55, "#1e293b");
+      grad.addColorStop(1, "#090f1d");
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, rad, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = "rgba(148, 197, 255, 0.48)";
+      ctx.stroke();
+
+      // Glowing encoder ring
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, rad * 0.62, 0, Math.PI * 2);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = accentColor;
+      ctx.shadowColor = accentColor;
+      ctx.shadowBlur = 9;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, rad * 0.26, 0, Math.PI * 2);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fill();
+    }
+
+    function drawGroundGrid(w, h, accentColor) {
+      // Grid lines
+      ctx.lineWidth = 1;
+      for (let i = -3; i <= 3; i++) {
+        const a = project3D({ x: i * 0.8, y: 0, z: -2.4 }, w, h);
+        const b = project3D({ x: i * 0.8, y: 0, z: 2.4 }, w, h);
+        ctx.strokeStyle = "rgba(0, 210, 255, 0.08)";
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+
+        const c = project3D({ x: -2.4, y: 0, z: i * 0.8 }, w, h);
+        const d = project3D({ x: 2.4, y: 0, z: i * 0.8 }, w, h);
+        ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.stroke();
+      }
+
+      // Outer rotating telemetry ring
+      const segs = 48;
+      ctx.strokeStyle = accentColor;
+      ctx.globalAlpha = 0.26;
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([7, 7]);
+      ctx.beginPath();
+      for (let i = 0; i <= segs; i++) {
+        const ang = (i / segs) * Math.PI * 2 + globalTime * 0.22;
+        const pt = project3D({ x: Math.cos(ang) * 1.95, y: 0.01, z: Math.sin(ang) * 1.95 }, w, h);
+        if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.stroke();
+
+      // Inner solid calibration ring
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 0.2;
+      ctx.beginPath();
+      for (let i = 0; i <= segs; i++) {
+        const ang = (i / segs) * Math.PI * 2;
+        const pt = project3D({ x: Math.cos(ang) * 1.15, y: 0.01, z: Math.sin(ang) * 1.15 }, w, h);
+        if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    function drawExpressiveHead(headCenter, angle, scale, accentColor) {
+      ctx.save();
+      ctx.translate(headCenter.x, headCenter.y);
+      ctx.rotate(angle);
+
+      const hw = 0.44 * scale;
+      const hh = 0.30 * scale;
+
+      // Head shell
+      ctx.beginPath();
+      ctx.roundRect(-hw, -hh, hw * 2, hh * 2, hh * 0.42);
+      const shell = ctx.createLinearGradient(0, -hh, 0, hh);
+      shell.addColorStop(0, "#334155");
+      shell.addColorStop(1, "#0f172a");
+      ctx.fillStyle = shell;
+      ctx.fill();
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = "rgba(148,197,255,0.45)";
+      ctx.stroke();
+
+      // OLED visor screen
+      ctx.beginPath();
+      ctx.roundRect(-hw * 0.78, -hh * 0.66, hw * 1.56, hh * 1.32, hh * 0.28);
+      ctx.fillStyle = "#040812";
+      ctx.fill();
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = accentColor;
+      ctx.stroke();
+
+      // Eyes & expression
+      ctx.strokeStyle = accentColor;
+      ctx.fillStyle = accentColor;
+      ctx.shadowColor = accentColor;
+      ctx.shadowBlur = mood === "sleep" ? 3 : 10;
+      ctx.lineWidth = Math.max(1.8, 0.045 * scale);
+      ctx.lineCap = "round";
+
+      const eyeX = hw * 0.34;
+      const eyeY = -hh * 0.08;
+      const lookX = mood === "happy" ? pointerNX * hw * 0.14 : 0;
+      const lookY = mood === "happy" ? pointerNY * hh * 0.12 : 0;
+
+      if (mood === "happy") {
+        if (blinking) {
+          // Happy blinking arcs
+          ctx.beginPath();
+          ctx.arc(-eyeX, eyeY, hw * 0.15, Math.PI * 1.1, Math.PI * 1.9);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(eyeX, eyeY, hw * 0.15, Math.PI * 1.1, Math.PI * 1.9);
+          ctx.stroke();
+        } else {
+          // Bright expressive eyes looking toward cursor
+          ctx.beginPath(); ctx.arc(-eyeX + lookX, eyeY + lookY, hw * 0.14, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(eyeX + lookX, eyeY + lookY, hw * 0.14, 0, Math.PI * 2); ctx.fill();
+          // Tiny highlight glints
+          ctx.fillStyle = "#fff";
+          ctx.shadowBlur = 0;
+          ctx.beginPath(); ctx.arc(-eyeX + lookX - 2, eyeY + lookY - 2, Math.max(1.2, hw * 0.045), 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(eyeX + lookX - 2, eyeY + lookY - 2, Math.max(1.2, hw * 0.045), 0, Math.PI * 2); ctx.fill();
+        }
+        // Happy smile curve
+        ctx.strokeStyle = accentColor;
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(lookX * 0.4, hh * 0.14, hw * 0.18, Math.PI * 0.16, Math.PI * 0.84);
+        ctx.stroke();
+      } else if (mood === "sad") {
+        // Drooping sad eyes + frown
+        ctx.beginPath();
+        ctx.moveTo(-eyeX - hw * 0.12, eyeY + hh * 0.04);
+        ctx.lineTo(-eyeX + hw * 0.12, eyeY - hh * 0.12);
+        ctx.moveTo(eyeX - hw * 0.12, eyeY - hh * 0.12);
+        ctx.lineTo(eyeX + hw * 0.12, eyeY + hh * 0.04);
+        ctx.stroke();
+
+        ctx.beginPath(); ctx.arc(-eyeX, eyeY + hh * 0.12, hw * 0.09, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(eyeX, eyeY + hh * 0.12, hw * 0.09, 0, Math.PI * 2); ctx.fill();
+
+        // Sad frown
+        ctx.beginPath();
+        ctx.arc(0, hh * 0.42, hw * 0.18, Math.PI * 1.18, Math.PI * 1.82);
+        ctx.stroke();
+      } else {
+        // Sleeping closed curved eyes (u u) + tiny flat mouth
+        ctx.beginPath();
+        ctx.arc(-eyeX, eyeY, hw * 0.15, Math.PI * 0.15, Math.PI * 0.85);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(eyeX, eyeY, hw * 0.15, Math.PI * 0.15, Math.PI * 0.85);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(-hw * 0.09, hh * 0.28);
+        ctx.lineTo(hw * 0.09, hh * 0.28);
+        ctx.stroke();
+      }
+
+      ctx.shadowBlur = 0;
+      ctx.restore();
+    }
+
+    let lastTs = performance.now();
+    function tickRobot(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+      lastTs = now;
+      globalTime += dt;
+
+      if (!hovering && mood === "sad") {
+        leaveTimer += dt;
+        if (leaveTimer > 1.7) {
+          mood = "sleep";
+          updateRobotMoodLabel();
+        }
+      }
+
+      if (happyPulse > 0) happyPulse = Math.max(0, happyPulse - dt * 2.2);
+
+      // Blink timer when happy
+      blinkTimer -= dt;
+      if (blinkTimer <= 0) {
+        if (!blinking) { blinking = true; blinkTimer = 0.14; }
+        else { blinking = false; blinkTimer = 2.1 + Math.random() * 2.6; }
+      }
+
+      // Subtle camera parallax to amplify 3D depth
+      const desiredCamYaw = hovering ? (0.48 - pointerNX * 0.22) : 0.48 + Math.sin(globalTime * 0.35) * 0.08;
+      camYaw += (desiredCamYaw - camYaw) * dt * 2.6;
+
+      // Spring-damper dynamics per joint
+      const tgt = solveTargetJoints();
+      const stiff = mood === "happy" ? 58 : (mood === "sad" ? 22 : 14);
+      const damp = mood === "happy" ? 11.5 : 7.5;
+
+      function stepJoint(key, vkey, target) {
+        const acc = stiff * (target - joints[key]) - damp * joints[vkey];
+        joints[vkey] += acc * dt;
+        joints[key] += joints[vkey] * dt;
+      }
+      stepJoint("yaw", "vyaw", tgt.yaw);
+      stepJoint("q1", "vq1", tgt.q1);
+      stepJoint("q2", "vq2", tgt.q2);
+      stepJoint("q3", "vq3", tgt.q3);
+      stepJoint("grip", "vgrip", tgt.grip);
+
+      // Strict hard safety clamps after integration
+      joints.q1 = clamp(joints.q1, 0.28, 2.32);
+      joints.q2 = clamp(joints.q2, -2.58, -0.22);
+
+      // Forward Kinematics in 3D
+      const shoulderW = armLocalToWorld(0, BASE_Y, joints.yaw);
+      const elbowR = L1 * Math.cos(joints.q1);
+      const elbowY = BASE_Y + L1 * Math.sin(joints.q1);
+      const elbowW = armLocalToWorld(elbowR, elbowY, joints.yaw);
+
+      const phiFore = joints.q1 + joints.q2;
+      const wristR = elbowR + L2 * Math.cos(phiFore);
+      const wristY = Math.max(0.45, elbowY + L2 * Math.sin(phiFore));
+      const wristW = armLocalToWorld(wristR, wristY, joints.yaw);
+
+      const phiHead = phiFore + joints.q3;
+      const tipR = wristR + 0.56 * Math.cos(phiHead);
+      const tipY = Math.max(0.32, wristY + 0.56 * Math.sin(phiHead));
+      const tipW = armLocalToWorld(tipR, tipY, joints.yaw);
+
+      // Clear & draw
+      const w = canvas.getBoundingClientRect().width;
+      const h = canvas.getBoundingClientRect().height;
+      ctx.clearRect(0, 0, w, h);
+
+      const accentColor = mood === "happy" ? "#10e5b4" : (mood === "sad" ? "#f59e0b" : "#64748b");
+      drawGroundGrid(w, h, accentColor);
+
+      // Real-time cast shadow on floor
+      const shWrist = project3D({ x: wristW.x, y: 0.01, z: wristW.z }, w, h);
+      const shElbow = project3D({ x: elbowW.x, y: 0.01, z: elbowW.z }, w, h);
+      const shBase = project3D({ x: 0, y: 0.01, z: 0 }, w, h);
+
+      ctx.save();
+      ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
+      ctx.beginPath(); ctx.ellipse(shBase.x, shBase.y, shBase.s * 0.68, shBase.s * 0.25, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(0, 0, 0, 0.3)";
+      ctx.lineWidth = shWrist.s * 0.24;
+      ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(shBase.x, shBase.y); ctx.lineTo(shElbow.x, shElbow.y); ctx.lineTo(shWrist.x, shWrist.y); ctx.stroke();
+      ctx.restore();
+
+      // Project all points
+      const pBaseBot = project3D({ x: 0, y: 0.0, z: 0 }, w, h);
+      const pShoulder = project3D(shoulderW, w, h);
+      const pElbow = project3D(elbowW, w, h);
+      const pWrist = project3D(wristW, w, h);
+      const pTip = project3D(tipW, w, h);
+
+      // Hydraulic actuator linkage behind upper arm
+      const pActA = project3D(armLocalToWorld(-0.22, 0.42, joints.yaw), w, h);
+      const pActB = project3D(armLocalToWorld(elbowR * 0.55 - 0.14 * Math.sin(joints.q1), BASE_Y + (elbowY - BASE_Y) * 0.55 + 0.14 * Math.cos(joints.q1), joints.yaw), w, h);
+
+      // Base pedestal (3D cylinder illusion)
+      const bw = pBaseBot.s * 0.58;
+      const bh = pBaseBot.y - pShoulder.y;
+      ctx.save();
+      const baseGrad = ctx.createLinearGradient(pBaseBot.x - bw, 0, pBaseBot.x + bw, 0);
+      baseGrad.addColorStop(0, "#0b1220");
+      baseGrad.addColorStop(0.32, "#334155");
+      baseGrad.addColorStop(0.7, "#1e293b");
+      baseGrad.addColorStop(1, "#090f1d");
+      ctx.fillStyle = baseGrad;
+      ctx.beginPath();
+      ctx.moveTo(pBaseBot.x - bw, pBaseBot.y);
+      ctx.lineTo(pShoulder.x - bw * 0.68, pShoulder.y + bh * 0.25);
+      ctx.lineTo(pShoulder.x + bw * 0.68, pShoulder.y + bh * 0.25);
+      ctx.lineTo(pBaseBot.x + bw, pBaseBot.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "rgba(148,197,255,0.34)";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      // Turntable collar ellipse
+      ctx.beginPath();
+      ctx.ellipse(pBaseBot.x, pBaseBot.y, bw, bw * 0.34, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = accentColor;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Hydraulic rod
+      ctx.strokeStyle = "#64748b";
+      ctx.lineWidth = Math.max(3, pShoulder.s * 0.06);
+      ctx.beginPath(); ctx.moveTo(pActA.x, pActA.y); ctx.lineTo(pActB.x, pActB.y); ctx.stroke();
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = Math.max(1.5, pShoulder.s * 0.025);
+      ctx.beginPath(); ctx.moveTo(pActA.x, pActA.y); ctx.lineTo(pActB.x, pActB.y); ctx.stroke();
+      ctx.restore();
+
+      // Draw articulated arm segments
+      draw3DSegment(pShoulder, pElbow, pShoulder.s * 0.19, pElbow.s * 0.15, accentColor);
+      draw3DSegment(pElbow, pWrist, pElbow.s * 0.15, pWrist.s * 0.125, accentColor);
+
+      // Joint hubs
+      draw3DJointHub(pShoulder, pShoulder.s * 0.22, accentColor);
+      draw3DJointHub(pElbow, pElbow.s * 0.17, accentColor);
+      draw3DJointHub(pWrist, pWrist.s * 0.135, accentColor);
+
+      // Twin gripper claws
+      const headAng = Math.atan2(pTip.y - pWrist.y, pTip.x - pWrist.x);
+      const spread = 0.24 + joints.grip * 0.34;
+      const jawLen = pTip.s * 0.36;
+      ctx.save();
+      ctx.translate(pTip.x, pTip.y);
+      ctx.rotate(headAng);
+      [-1, 1].forEach(side => {
+        ctx.beginPath();
+        ctx.moveTo(0, side * pTip.s * 0.09);
+        ctx.lineTo(jawLen * 0.6, side * (pTip.s * 0.13 + spread * pTip.s * 0.16));
+        ctx.lineTo(jawLen, side * (pTip.s * 0.06 + spread * pTip.s * 0.1));
+        ctx.lineWidth = Math.max(3, pTip.s * 0.065);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.stroke();
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = accentColor;
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      // Expressive OLED visor head mounted cleanly above the wrist
+      drawExpressiveHead(pTip, headAng * 0.28, pTip.s, accentColor);
+
+      // Floating "Zzz" particles while sleeping
+      if (mood === "sleep") {
+        zParticles.forEach((zp, idx) => {
+          zp.life = (zp.life + dt * 0.32) % 1;
+          const alpha = Math.sin(zp.life * Math.PI) * 0.85;
+          const zx = pTip.x + 26 + zp.life * 32 + Math.sin(zp.life * 6 + idx) * 6;
+          const zy = pTip.y - 22 - zp.life * 54;
+          const fsize = 11 + zp.life * 9;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = `700 ${fsize.toFixed(0)}px "JetBrains Mono", monospace`;
+          ctx.fillText(idx % 2 === 0 ? "Z" : "z", zx, zy);
+          ctx.restore();
+        });
+      }
+
+      // Live degree telemetry readout
+      const d1 = Math.round((joints.q1 * 180) / Math.PI);
+      const d2 = Math.round((joints.q2 * 180) / Math.PI);
+      const dy = Math.round((joints.yaw * 180) / Math.PI);
+      telemetryEl.textContent = `J0: ${dy}° · J1: ${d1}° · J2: ${d2}°`;
+
+      requestAnimationFrame(tickRobot);
+    }
+
+    // Boot everything
+    renderLangMenu();
+    renderSummaryBars();
+    renderGallery();
+    updateRobotMoodLabel();
+    requestAnimationFrame(tickRobot);
   </script>
 </body>
 </html>
