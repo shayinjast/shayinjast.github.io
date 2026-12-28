@@ -3,30 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Amirhossein Shayesteh-fard | Mechanical Engineering</title>
+  <title>Amirhossein Shayesteh-fard | Mechatronics Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Dynamically updated on scroll from Light (top) to Dark (bottom) */
-      --bg-main: #f4f7fb;
-      --bg-card: rgba(255, 255, 255, 0.88);
-      --nav-bg: rgba(244, 247, 251, 0.86);
-      --border-color: rgba(15, 23, 42, 0.12);
-      --hazard-border: rgba(217, 119, 6, 0.55);
-      --hazard-header-bg: rgba(250, 204, 21, 0.09);
-      --siren-ray: #d97706;
-      --accent: #0284c7;
-      --accent-soft: rgba(2, 132, 199, 0.10);
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --grid-color: rgba(2, 132, 199, 0.08);
-      --gear-stroke: rgba(2, 132, 199, 0.28);
-      --gear-fill: rgba(14, 165, 233, 0.06);
-      --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.07);
-      --btn-disabled-bg: rgba(15, 23, 42, 0.05);
-      --btn-disabled-text: #64748b;
+      --bg-main: #070b15;
+      --bg-card: rgba(13, 22, 43, 0.75);
+      --bg-modal: rgba(8, 14, 28, 0.96);
+      --nav-bg: rgba(7, 11, 21, 0.85);
+      --border-color: rgba(0, 210, 255, 0.16);
+      --border-hover: rgba(0, 210, 255, 0.45);
+      --accent: #00d2ff;
+      --accent-soft: rgba(0, 210, 255, 0.08);
+      --accent-glow: rgba(0, 210, 255, 0.25);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --grid-color: rgba(0, 210, 255, 0.04);
+      --hazard-yellow: #facc15;
+      --hazard-border: rgba(250, 204, 21, 0.5);
     }
 
     * {
@@ -43,7 +39,7 @@
       background-color: var(--bg-main);
       color: var(--text-primary);
       font-family: 'Inter', sans-serif;
-      line-height: 1.7;
+      line-height: 1.65;
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
@@ -53,7 +49,7 @@
       font-family: 'Vazirmatn', sans-serif;
     }
 
-    /* Blueprint grid overlay */
+    /* Blueprint grid */
     .blueprint-grid {
       position: fixed;
       inset: 0;
@@ -62,79 +58,10 @@
       background-image:
         linear-gradient(var(--grid-color) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
-      background-size: 44px 44px;
+      background-size: 40px 40px;
     }
 
-    /* Rotating mechanical gears layer (Option C) */
-    .gears-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .gear-wrap {
-      position: absolute;
-      transform-origin: center center;
-      will-change: transform;
-    }
-
-    .gear-svg {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    .gear-svg .gear-body {
-      fill: var(--gear-fill);
-      stroke: var(--gear-stroke);
-      stroke-width: 1.5;
-    }
-
-    .gear-svg .gear-guide {
-      fill: none;
-      stroke: var(--gear-stroke);
-      stroke-width: 1;
-      stroke-dasharray: 5 5;
-      opacity: 0.75;
-    }
-
-    .gear-svg .gear-axis {
-      stroke: var(--gear-stroke);
-      stroke-width: 0.9;
-      opacity: 0.6;
-    }
-
-    .gear-1 {
-      width: 340px;
-      height: 340px;
-      top: -65px;
-      right: -65px;
-    }
-
-    .gear-2 {
-      width: 185px;
-      height: 185px;
-      top: 215px;
-      right: 170px;
-    }
-
-    .gear-3 {
-      width: 390px;
-      height: 390px;
-      bottom: -95px;
-      left: -105px;
-    }
-
-    .gear-4 {
-      width: 210px;
-      height: 210px;
-      bottom: 245px;
-      left: 165px;
-    }
-
-    /* Navbar */
+    /* Nav */
     nav {
       position: sticky;
       top: 0;
@@ -143,46 +70,32 @@
       -webkit-backdrop-filter: blur(14px);
       background: var(--nav-bg);
       border-bottom: 1px solid var(--border-color);
-      transition: border-color 0.25s ease;
-    }
-
-    .scroll-progress {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, #0284c7, #38bdf8, #facc15);
-      transition: width 0.08s linear;
-    }
-
-    body.rtl .scroll-progress {
-      left: auto;
-      right: 0;
     }
 
     .nav-container {
-      max-width: 1040px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 0.95rem 1.5rem;
+      padding: 0.9rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
     }
 
     .logo {
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       color: var(--accent);
       text-decoration: none;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
+      gap: 1.5rem;
     }
 
     .nav-links a {
@@ -190,55 +103,121 @@
       text-decoration: none;
       font-size: 0.88rem;
       font-weight: 500;
-      transition: color 0.25s ease;
+      transition: color 0.2s;
     }
 
     .nav-links a:hover {
       color: var(--accent);
     }
 
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
     .lang-btn {
       background: var(--accent-soft);
       color: var(--accent);
       border: 1px solid var(--border-color);
-      padding: 0.42rem 0.9rem;
+      padding: 0.4rem 0.9rem;
       border-radius: 8px;
       cursor: pointer;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      transition: all 0.2s ease;
+      transition: all 0.2s;
     }
 
     .lang-btn:hover {
       background: var(--accent);
-      color: #ffffff;
+      color: #000;
     }
 
-    /* Main layout */
+    /* Hamburger Menu Icon */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 24px;
+      height: 18px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 110;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 100%;
+      height: 2.2px;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 9, 18, 0.97);
+      backdrop-filter: blur(20px);
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      transform: translateY(-100%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mobile-drawer.open {
+      transform: translateY(0);
+    }
+
+    .mobile-drawer a {
+      color: var(--text-primary);
+      font-size: 1.3rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .mobile-drawer a:hover {
+      color: var(--accent);
+    }
+
+    /* Main */
     main {
       position: relative;
       z-index: 1;
-      max-width: 1040px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 0 1.5rem 4rem;
     }
 
     /* Hero */
-    .hero {
-      min-height: 78vh;
+    .hero-container {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+      min-height: 70vh;
+      padding: 4rem 0 3rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero-info {
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      padding: 5.5rem 0 4rem;
-      border-bottom: 1px solid var(--border-color);
+      gap: 1.2rem;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      width: fit-content;
+      gap: 0.5rem;
       background: var(--accent-soft);
       color: var(--accent);
       border: 1px solid var(--border-color);
@@ -246,71 +225,59 @@
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
-      font-family: 'JetBrains Mono', 'Vazirmatn', monospace;
-      margin-bottom: 1.35rem;
+      font-family: 'JetBrains Mono', monospace;
+      width: fit-content;
     }
 
-    .hero h1 {
-      font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+    .hero-info h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
       font-weight: 800;
       line-height: 1.2;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.9rem;
-      transition: color 0.3s ease;
+      letter-spacing: -0.02em;
     }
 
-    body.rtl .hero h1 {
-      letter-spacing: 0;
-    }
-
-    .hero .subtitle {
-      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    .subtitle {
+      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
       color: var(--text-secondary);
-      max-width: 720px;
-      margin-bottom: 2.2rem;
-      transition: color 0.3s ease;
+      line-height: 1.6;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 0.9rem;
+      gap: 0.8rem;
+      margin-top: 1rem;
     }
 
-    .btn-primary,
-    .btn-outline,
-    .btn-disabled {
+    .btn-primary, .btn-outline, .btn-disabled {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 0.55rem;
-      padding: 0.78rem 1.35rem;
-      border-radius: 11px;
-      font-size: 0.93rem;
+      gap: 0.5rem;
+      padding: 0.75rem 1.3rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
       font-weight: 600;
       text-decoration: none;
-      font-family: inherit;
-      transition: all 0.22s ease;
+      transition: all 0.22s;
+      cursor: pointer;
     }
 
     .btn-primary {
       background: var(--accent);
-      color: #ffffff;
-      border: 1px solid transparent;
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22);
+      color: #050912;
+      box-shadow: 0 0 20px var(--accent-glow);
+      border: none;
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(2, 132, 199, 0.34);
+      box-shadow: 0 0 28px var(--accent);
     }
 
     .btn-outline {
       border: 1px solid var(--border-color);
       color: var(--text-primary);
-      background: var(--bg-card);
-      backdrop-filter: blur(8px);
+      background: rgba(13, 22, 43, 0.4);
     }
 
     .btn-outline:hover {
@@ -320,914 +287,768 @@
     }
 
     .btn-disabled {
-      border: 1px dashed var(--border-color);
-      background: var(--btn-disabled-bg);
-      color: var(--btn-disabled-text);
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.03);
+      color: #64748b;
       cursor: not-allowed;
-      opacity: 0.85;
     }
 
-    .btn-tag {
-      font-size: 0.72rem;
-      font-family: 'JetBrains Mono', 'Vazirmatn', monospace;
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 0.12rem 0.45rem;
-      border-radius: 6px;
-    }
-
-    .scroll-hint {
-      margin-top: 3.5rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--text-secondary);
-      font-size: 0.82rem;
-      font-family: 'JetBrains Mono', 'Vazirmatn', monospace;
-      opacity: 0.8;
-    }
-
-    .scroll-arrow {
-      display: inline-block;
-      animation: bounceDown 1.8s ease-in-out infinite;
-    }
-
-    @keyframes bounceDown {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(5px); }
-    }
-
-    /* Sections */
-    section {
-      padding: 5.2rem 0 0;
-      scroll-margin-top: 84px;
-    }
-
-    .section-title {
-      font-size: 1.55rem;
-      font-weight: 800;
-      margin-bottom: 1.5rem;
+    /* Animated Robotic Arm SVG */
+    .robot-arm-container {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 1;
       display: flex;
+      justify-content: center;
       align-items: center;
-      gap: 0.7rem;
-      transition: color 0.3s ease;
     }
 
-    .section-title::before {
-      content: "";
-      width: 5px;
-      height: 24px;
-      background: var(--accent);
-      border-radius: 99px;
-      flex-shrink: 0;
+    .arm-hud-ring {
+      position: absolute;
+      border: 1px dashed rgba(0, 210, 255, 0.2);
+      border-radius: 50%;
+      animation: spin 20s linear infinite;
     }
 
-    .card {
+    .ring-1 { width: 90%; height: 90%; animation-duration: 25s; }
+    .ring-2 { width: 70%; height: 70%; animation-duration: 15s; animation-direction: reverse; }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Kinematic Arm Joint Animations */
+    .arm-base { transform-origin: 200px 320px; }
+    .shoulder { animation: swingShoulder 12s ease-in-out infinite alternate; transform-origin: 200px 290px; }
+    .elbow { animation: swingElbow 10s ease-in-out infinite alternate; transform-origin: 160px 170px; }
+    .wrist { animation: swingWrist 8s ease-in-out infinite alternate; transform-origin: 280px 110px; }
+    .gripper-left { animation: gripL 5s ease-in-out infinite alternate; transform-origin: 320px 80px; }
+    .gripper-right { animation: gripR 5s ease-in-out infinite alternate; transform-origin: 330px 90px; }
+
+    @keyframes swingShoulder {
+      0% { transform: rotate(-5deg); }
+      50% { transform: rotate(15deg); }
+      100% { transform: rotate(-10deg); }
+    }
+
+    @keyframes swingElbow {
+      0% { transform: rotate(10deg); }
+      50% { transform: rotate(-20deg); }
+      100% { transform: rotate(15deg); }
+    }
+
+    @keyframes swingWrist {
+      0% { transform: rotate(-15deg); }
+      50% { transform: rotate(25deg); }
+      100% { transform: rotate(-5deg); }
+    }
+
+    @keyframes gripL {
+      0%, 30% { transform: rotate(0deg); }
+      50%, 100% { transform: rotate(-12deg); }
+    }
+
+    @keyframes gripR {
+      0%, 30% { transform: rotate(0deg); }
+      50%, 100% { transform: rotate(12deg); }
+    }
+
+    /* Bento Grid Layout */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+
+    .bento-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 18px;
-      padding: 1.9rem;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: var(--shadow-card);
-      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.3s ease, color 0.3s ease;
+      padding: 1.6rem;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
     }
 
-    .card:hover {
-      border-color: var(--accent);
+    .bento-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 10px 30px rgba(0, 210, 255, 0.08);
+      transform: translateY(-3px);
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
-      gap: 1.5rem;
-    }
+    /* Bento sizing */
+    .span-4 { grid-column: span 4; }
+    .span-3 { grid-column: span 3; }
+    .span-2 { grid-column: span 2; }
+    .span-6 { grid-column: span 6; }
 
-    .about-text {
-      color: var(--text-secondary);
-      font-size: 1.02rem;
-      transition: color 0.3s ease;
-    }
-
-    .edu-title {
+    .bento-card-title {
       font-size: 1.15rem;
       font-weight: 700;
       color: var(--text-primary);
-      margin-bottom: 0.35rem;
-    }
-
-    .edu-meta {
-      color: var(--accent);
-      font-size: 0.92rem;
-      font-weight: 600;
-      margin-bottom: 0.65rem;
-    }
-
-    .edu-desc {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-    }
-
-    .skills-wrap {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 0.85rem;
+      align-items: center;
+      gap: 0.6rem;
     }
 
-    .skill-tag {
-      background: var(--accent-soft);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      padding: 0.55rem 1.05rem;
+    .bento-card-title::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      background: var(--accent);
+      border-radius: 4px;
+    }
+
+    /* Progress Indicators in Bento */
+    .skills-summary-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .summary-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .bar-track {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
       border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      font-family: 'JetBrains Mono', 'Vazirmatn', monospace;
+      overflow: hidden;
     }
 
-    /* Construction Hazard Tape Cards */
-    .construction-card {
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #00d2ff, #0088ff);
+      border-radius: 10px;
+    }
+
+    /* Construction Cards with Hazard Stripes & Siren */
+    .hazard-card {
       padding: 0;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      border: 1.5px solid var(--hazard-border);
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+      border: 1px solid var(--hazard-border);
     }
 
-    .construction-card:hover {
-      border-color: #facc15;
-      transform: translateY(-4px);
+    .hazard-card:hover {
+      border-color: var(--hazard-yellow);
     }
 
-    .hazard-tape {
-      height: 14px;
-      width: 100%;
-      flex-shrink: 0;
-      background-size: 40px 40px;
+    .hazard-stripe {
+      height: 12px;
+      background-size: 30px 30px;
       background-image: linear-gradient(
         -45deg,
-        #111827 25%,
-        #facc15 25%,
-        #facc15 50%,
-        #111827 50%,
-        #111827 75%,
-        #facc15 75%,
-        #facc15 100%
+        #070b15 25%,
+        var(--hazard-yellow) 25%,
+        var(--hazard-yellow) 50%,
+        #070b15 50%,
+        #070b15 75%,
+        var(--hazard-yellow) 75%,
+        var(--hazard-yellow) 100%
       );
-      animation: tapeMove 1.4s linear infinite;
+      animation: hazardSlide 1.2s linear infinite;
     }
 
-    .hazard-tape.reverse {
-      height: 10px;
-      animation-direction: reverse;
-    }
-
-    @keyframes tapeMove {
+    @keyframes hazardSlide {
       from { background-position: 0 0; }
-      to { background-position: 40px 0; }
+      to { background-position: 30px 0; }
     }
 
-    /* Compact header bar inside About / Education / Skills cards */
-    .construction-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      padding: 0.75rem 1.5rem;
-      background: var(--hazard-header-bg);
-      border-bottom: 1px dashed var(--hazard-border);
-    }
-
-    .construction-header-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .construction-content {
-      padding: 1.65rem 1.75rem 1.75rem;
-      flex: 1;
+    .hazard-body {
+      padding: 1.6rem;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 1.35rem;
-    }
-
-    /* Centered body inside empty placeholder cards (Research, Projects, Publications) */
-    .construction-body {
-      padding: 2.1rem 1.75rem 2.2rem;
+      align-items: center;
       text-align: center;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      gap: 0.8rem;
     }
 
-    .construction-body h3 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 0.55rem;
-      color: var(--text-primary);
+    .siren-icon {
+      width: 42px;
+      height: 42px;
+      animation: sirenPulse 1.2s ease-in-out infinite alternate;
     }
 
-    .construction-body p {
-      color: var(--text-secondary);
-      font-size: 0.93rem;
-      max-width: 440px;
-      margin-bottom: 1.25rem;
-    }
-
-    /* Siren / Rotating Hazard Beacon Icon */
-    .siren-slot {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .siren-sm {
-      width: 34px;
-      height: 34px;
-    }
-
-    .siren-lg {
-      width: 54px;
-      height: 54px;
-      margin-bottom: 0.65rem;
-    }
-
-    .siren-svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      overflow: visible;
-    }
-
-    .siren-ray {
-      stroke: var(--siren-ray);
-      animation: sirenRayFlash 1.1s ease-in-out infinite;
-    }
-
-    .siren-ray.r2,
-    .siren-ray.r4 {
-      animation-delay: 0.55s;
-    }
-
-    .siren-halo {
-      fill: #f59e0b;
-      opacity: 0.25;
-      transform-origin: 32px 34px;
-      animation: sirenHaloPulse 1.1s ease-in-out infinite;
-    }
-
-    .siren-dome {
-      fill: #f59e0b;
-      animation: sirenDomeStrobe 1.1s ease-in-out infinite;
-    }
-
-    .siren-core {
-      fill: #fef08a;
-      animation: sirenCoreBlink 1.1s ease-in-out infinite;
-    }
-
-    @keyframes sirenRayFlash {
-      0%, 100% { opacity: 1; stroke-width: 3.6px; }
-      50% { opacity: 0.15; stroke-width: 2.6px; }
-    }
-
-    @keyframes sirenHaloPulse {
-      0%, 100% { opacity: 0.38; transform: scale(1.16); fill: #ef4444; }
-      50% { opacity: 0.12; transform: scale(0.92); fill: #facc15; }
-    }
-
-    @keyframes sirenDomeStrobe {
-      0%, 100% { fill: #f97316; }
-      50% { fill: #facc15; }
-    }
-
-    @keyframes sirenCoreBlink {
-      0%, 100% { opacity: 1; fill: #ffffff; }
-      50% { opacity: 0.45; fill: #fde047; }
+    @keyframes sirenPulse {
+      0% { transform: scale(1); filter: drop-shadow(0 0 2px var(--hazard-yellow)); }
+      100% { transform: scale(1.15); filter: drop-shadow(0 0 12px #f59e0b); }
     }
 
     .hazard-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      background: #111827;
-      color: #facc15;
-      border: 1.5px solid #facc15;
-      padding: 0.32rem 0.85rem;
-      border-radius: 8px;
-      font-size: 0.76rem;
+      gap: 0.4rem;
+      background: #000;
+      color: var(--hazard-yellow);
+      border: 1px solid var(--hazard-yellow);
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      font-family: 'JetBrains Mono', 'Vazirmatn', monospace;
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.16);
     }
 
-    .construction-body .hazard-badge {
-      margin-bottom: 1.05rem;
-    }
-
-    body.rtl .hazard-badge {
-      letter-spacing: 0;
-    }
-
-    .blink-dot {
-      width: 8px;
-      height: 8px;
+    .hazard-dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: #ef4444;
-      box-shadow: 0 0 8px #ef4444;
-      animation: beaconBlink 1.1s ease-in-out infinite;
+      box-shadow: 0 0 6px #ef4444;
+      animation: blink 1s infinite;
     }
 
-    @keyframes beaconBlink {
-      0%, 100% { opacity: 1; transform: scale(1); background: #ef4444; box-shadow: 0 0 9px #ef4444; }
-      50% { opacity: 0.35; transform: scale(0.8); background: #facc15; box-shadow: 0 0 6px #facc15; }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
     }
 
-    .mini-progress-track {
-      width: 100%;
-      max-width: 240px;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.24);
-      overflow: hidden;
-    }
-
-    .construction-body .mini-progress-track {
-      margin: 0 auto;
-    }
-
-    .mini-progress-bar {
-      width: 45%;
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #facc15, #f97316);
-      animation: progressSlide 2.2s ease-in-out infinite;
-    }
-
-    @keyframes progressSlide {
-      0% { transform: translateX(-110%); }
-      100% { transform: translateX(250%); }
-    }
-
-    /* Contact links grid */
-    .contact-grid {
+    /* Social Contacts list */
+    .contact-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-      gap: 0.95rem;
-      margin-top: 1.3rem;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.8rem;
+      width: 100%;
     }
 
-    .social-card {
+    .contact-item {
       display: flex;
       align-items: center;
-      gap: 0.8rem;
-      padding: 0.9rem 1.1rem;
-      border-radius: 12px;
+      gap: 0.7rem;
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border-color);
-      background: var(--accent-soft);
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
       color: var(--text-primary);
       text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: all 0.22s ease;
+      font-size: 0.85rem;
+      transition: all 0.2s;
     }
 
-    .social-card svg {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
+    .contact-item:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    /* Skills Matrix Dashboard Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-modal);
+      backdrop-filter: blur(20px);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-container {
+      background: #091020;
+      border: 1px solid var(--accent);
+      box-shadow: 0 10px 40px rgba(0, 210, 255, 0.2);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 960px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-overlay.active .modal-container {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      padding: 1.25rem 1.75rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-close {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-color);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: all 0.2s;
+    }
+
+    .modal-close:hover {
+      background: var(--accent);
+      color: #000;
+    }
+
+    .modal-body {
+      padding: 1.75rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .matrix-section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .matrix-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(0, 210, 255, 0.12);
+      border-radius: 12px;
+      padding: 1.1rem;
+    }
+
+    .matrix-skill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.5rem;
+    }
+
+    .matrix-skill-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .matrix-skill-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
       color: var(--accent);
     }
 
-    .social-card .social-meta {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.3;
-      min-width: 0;
-    }
-
-    .social-card .social-label {
-      font-size: 0.72rem;
+    .matrix-details {
+      font-size: 0.78rem;
       color: var(--text-secondary);
-      font-weight: 500;
+      margin-top: 0.45rem;
+      line-height: 1.4;
     }
 
-    .social-card .social-handle {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      direction: ltr;
-      text-align: start;
-    }
-
-    .social-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      background: rgba(56, 189, 248, 0.16);
-    }
-
-    /* Footer */
     footer {
-      position: relative;
-      z-index: 1;
       text-align: center;
-      padding: 2.5rem 1.5rem 3rem;
+      padding: 3rem 1.5rem;
       color: var(--text-secondary);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       border-top: 1px solid var(--border-color);
       margin-top: 5rem;
     }
 
-    /* Subtle scroll reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 760px) {
-      .nav-links a { display: none; }
-      .hero { min-height: auto; padding: 4rem 0 3rem; }
-      .gear-1 { width: 220px; height: 220px; top: -40px; right: -55px; }
-      .gear-2 { display: none; }
-      .gear-3 { width: 250px; height: 250px; bottom: -60px; left: -80px; }
-      .gear-4 { display: none; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hazard-tape,
-      .blink-dot,
-      .mini-progress-bar,
-      .scroll-arrow,
-      .siren-ray,
-      .siren-halo,
-      .siren-dome,
-      .siren-core {
-        animation: none;
+    @media (max-width: 900px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 2.5rem 0;
       }
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
+      .hero-info { align-items: center; }
+      .hero-actions { justify-content: center; }
+      .robot-arm-container { margin: 0 auto; max-width: 320px; }
+      .bento-grid { grid-template-columns: 1fr; }
+      .span-2, .span-3, .span-4, .span-6 { grid-column: span 1; }
+      .nav-links { display: none; }
+      .menu-toggle { display: flex; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Blueprint Grid & Mechanical Rotating Gears -->
   <div class="blueprint-grid" aria-hidden="true"></div>
-  <div class="gears-layer" aria-hidden="true">
-    <div class="gear-wrap gear-1" data-ratio="0.35"></div>
-    <div class="gear-wrap gear-2" data-ratio="-0.70"></div>
-    <div class="gear-wrap gear-3" data-ratio="-0.28"></div>
-    <div class="gear-wrap gear-4" data-ratio="0.56"></div>
-  </div>
 
   <!-- Navbar -->
   <nav>
     <div class="nav-container">
-      <a href="#" class="logo" data-i18n="navLogo">A. Shayesteh-fard</a>
+      <a href="#" class="logo" data-i18n="navLogo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+        <span>A. Shayesteh-fard</span>
+      </a>
       <div class="nav-links">
         <a href="#about" data-i18n="navAbout">About</a>
-        <a href="#background" data-i18n="navBackground">Education & Skills</a>
+        <a href="#skills" data-i18n="navSkills">Skills Matrix</a>
         <a href="#research" data-i18n="navResearch">Research</a>
         <a href="#work" data-i18n="navWork">Projects</a>
         <a href="#contact" data-i18n="navContact">Contact</a>
-        <button class="lang-btn" id="langToggle" type="button">فارسی</button>
+      </div>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle">فارسی</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
-    <div class="scroll-progress" id="scrollProgress"></div>
   </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#about" data-i18n="navAbout">About</a>
+    <a href="#skills" data-i18n="navSkills">Skills Matrix</a>
+    <a href="#research" data-i18n="navResearch">Research</a>
+    <a href="#work" data-i18n="navWork">Projects</a>
+    <a href="#contact" data-i18n="navContact">Contact</a>
+  </div>
 
   <main>
     <!-- Hero -->
-    <header class="hero">
-      <span class="badge" data-i18n="heroBadge">Mechanical Engineering Portfolio</span>
-      <h1 data-i18n="heroName">Amirhossein Shayesteh-fard</h1>
-      <p class="subtitle" data-i18n="heroSubtitle">
-        Mechanical Engineering Student | Aspiring Mechatronics Specialist
-      </p>
-      <div class="hero-actions">
-        <a href="mailto:amir.shayesteh40@gmail.com" class="btn-primary" data-i18n="btnEmail">Email Me</a>
-        <a href="https://www.linkedin.com/in/shayinjast" target="_blank" rel="noopener" class="btn-outline" data-i18n="btnLinkedin">LinkedIn (@shayinjast)</a>
-        <button type="button" class="btn-disabled" disabled aria-disabled="true" title="CV will be uploaded soon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span data-i18n="btnCV">Download CV</span>
-          <span class="btn-tag" data-i18n="cvSoon">Soon</span>
-        </button>
+    <header class="hero-container">
+      <div class="hero-info">
+        <span class="badge" data-i18n="heroBadge">Mechanical Engineering Portfolio</span>
+        <h1 data-i18n="heroName">Amirhossein Shayesteh-fard</h1>
+        <p class="subtitle" data-i18n="heroSubtitle">
+          Mechanical Engineering Student | Aspiring Mechatronics Specialist
+        </p>
+        <div class="hero-actions">
+          <a href="mailto:amir.shayesteh40@gmail.com" class="btn-primary" data-i18n="btnEmail">Email Me</a>
+          <a href="https://www.linkedin.com/in/shayinjast" target="_blank" rel="noopener" class="btn-outline" data-i18n="btnLinkedin">LinkedIn (@shayinjast)</a>
+          <button class="btn-disabled" disabled aria-disabled="true">
+            <span data-i18n="btnCV">Download CV</span>
+            <span class="badge" style="padding:0.1rem 0.4rem; font-size:0.7rem; margin:0;" data-i18n="soon">Soon</span>
+          </button>
+        </div>
       </div>
-      <div class="scroll-hint">
-        <span class="scroll-arrow">↓</span>
-        <span data-i18n="scrollHint">Scroll to explore</span>
+
+      <!-- Animated Robotic Arm -->
+      <div class="robot-arm-container">
+        <div class="arm-hud-ring ring-1"></div>
+        <div class="arm-hud-ring ring-2"></div>
+        <svg viewBox="0 0 400 400" width="100%" height="100%" style="overflow: visible;">
+          <!-- Telemetry data overlays -->
+          <text x="30" y="50" fill="#00d2ff" font-size="9" font-family="JetBrains Mono" opacity="0.6">SYSTEM: ACTIVE // 24.5 Hz</text>
+          <text x="30" y="65" fill="#00d2ff" font-size="9" font-family="JetBrains Mono" opacity="0.6">JOINT_1: 45.2° // JOINT_2: -28.4°</text>
+          
+          <!-- Base mount -->
+          <path d="M 160 350 L 240 350 L 225 315 L 175 315 Z" fill="rgba(0, 210, 255, 0.15)" stroke="#00d2ff" stroke-width="2.5" />
+          <circle cx="200" cy="315" r="14" fill="#070b15" stroke="#00d2ff" stroke-width="2.5" />
+
+          <g class="shoulder">
+            <!-- Segment 1 -->
+            <line x1="200" y1="290" x2="160" y2="170" stroke="#00d2ff" stroke-width="8" stroke-linecap="round" />
+            <line x1="195" y1="290" x2="155" y2="170" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round" />
+            
+            <g class="elbow">
+              <!-- Joint 2 -->
+              <circle cx="160" cy="170" r="10" fill="#070b15" stroke="#00d2ff" stroke-width="2.5" />
+              <!-- Segment 2 -->
+              <line x1="160" y1="170" x2="280" y2="110" stroke="#00d2ff" stroke-width="6" stroke-linecap="round" />
+              
+              <g class="wrist">
+                <!-- Wrist joint -->
+                <circle cx="280" cy="110" r="8" fill="#070b15" stroke="#00d2ff" stroke-width="2" />
+                <line x1="280" y1="110" x2="320" y2="85" stroke="#00d2ff" stroke-width="4" />
+                
+                <!-- Gripper assembly -->
+                <path d="M 315 80 L 325 90 L 320 95 Z" fill="#00d2ff" />
+                <g class="gripper-left">
+                  <path d="M 320 80 Q 335 65 345 75" fill="none" stroke="#00d2ff" stroke-width="2.5" stroke-linecap="round" />
+                </g>
+                <g class="gripper-right">
+                  <path d="M 325 90 Q 345 95 345 85" fill="none" stroke="#00d2ff" stroke-width="2.5" stroke-linecap="round" />
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg>
       </div>
     </header>
 
-    <!-- About (Hazard Stripes + Siren + Under Construction) -->
-    <section id="about" class="reveal">
-      <h2 class="section-title" data-i18n="aboutTitle">About Me</h2>
-      <div class="card construction-card">
-        <div class="hazard-tape"></div>
-        <div class="construction-header">
-          <div class="construction-header-left">
-            <span class="siren-slot siren-sm" aria-hidden="true"></span>
-            <span class="hazard-badge">
-              <span class="blink-dot"></span>
-              <span data-i18n="statusBuild">Under Construction</span>
-            </span>
-          </div>
-          <div class="mini-progress-track">
-            <div class="mini-progress-bar"></div>
-          </div>
-        </div>
-        <div class="construction-content">
-          <p class="about-text" data-i18n="aboutText">
-            Final-year Mechanical Engineering undergraduate at Shahrood University of Technology. With a background in mechanical design (SolidWorks) and solar energy simulation (PVsyst), I am currently preparing to pursue a Master’s degree in Mechatronics, aiming to bridge mechanical systems with intelligent control and automation.
+    <!-- Bento Grid -->
+    <section class="bento-grid">
+      <!-- 1. About (Bento Span 4) -->
+      <div id="about" class="bento-card span-4">
+        <div>
+          <h2 class="bento-card-title" data-i18n="aboutTitle">About Me</h2>
+          <p style="margin-top: 1rem; color: var(--text-secondary); font-size: 0.98rem;" data-i18n="aboutText">
+            Final-year Mechanical Engineering undergraduate at Shahrood University of Technology. Preparing for a Master's degree in Mechatronics, aiming to bridge mechanical design with intelligent control and automation.
           </p>
         </div>
-        <div class="hazard-tape reverse"></div>
-      </div>
-    </section>
-
-    <!-- Education & Skills (Hazard Stripes + Siren + Under Construction) -->
-    <section id="background" class="reveal">
-      <h2 class="section-title" data-i18n="bgTitle">Education & Technical Skills</h2>
-      <div class="grid-2">
-        <div class="card construction-card">
-          <div class="hazard-tape"></div>
-          <div class="construction-header">
-            <div class="construction-header-left">
-              <span class="siren-slot siren-sm" aria-hidden="true"></span>
-              <span class="hazard-badge">
-                <span class="blink-dot"></span>
-                <span data-i18n="statusBuild">Under Construction</span>
-              </span>
-            </div>
-          </div>
-          <div class="construction-content">
-            <div>
-              <div class="edu-title" data-i18n="eduDegree">B.Sc. in Mechanical Engineering</div>
-              <div class="edu-meta" data-i18n="eduUni">Shahrood University of Technology — Final Year</div>
-              <p class="edu-desc" data-i18n="eduDesc">
-                Focusing on mechanical design, energy systems, and preparing for graduate studies in Mechatronics.
-              </p>
-            </div>
-            <div class="mini-progress-track">
-              <div class="mini-progress-bar"></div>
-            </div>
-          </div>
-          <div class="hazard-tape reverse"></div>
-        </div>
-
-        <div class="card construction-card">
-          <div class="hazard-tape"></div>
-          <div class="construction-header">
-            <div class="construction-header-left">
-              <span class="siren-slot siren-sm" aria-hidden="true"></span>
-              <span class="hazard-badge">
-                <span class="blink-dot"></span>
-                <span data-i18n="statusBuild">Under Construction</span>
-              </span>
-            </div>
-          </div>
-          <div class="construction-content">
-            <div>
-              <div class="edu-title" data-i18n="skillsTitle">Software & Tools</div>
-              <div class="skills-wrap">
-                <span class="skill-tag">SolidWorks</span>
-                <span class="skill-tag">PVsyst</span>
-              </div>
-            </div>
-            <div class="mini-progress-track">
-              <div class="mini-progress-bar"></div>
-            </div>
-          </div>
-          <div class="hazard-tape reverse"></div>
+        <div style="border-top: 1px solid rgba(255,255,255,0.06); padding-top: 1rem; font-size: 0.88rem; color: var(--accent);">
+          <span data-i18n="eduUni">Shahrood University of Technology — Final Year</span>
         </div>
       </div>
-    </section>
 
-    <!-- Research Interests (Hazard Stripes + Siren + Under Construction) -->
-    <section id="research" class="reveal">
-      <h2 class="section-title" data-i18n="researchTitle">Research Interests</h2>
-      <div class="card construction-card">
-        <div class="hazard-tape"></div>
-        <div class="construction-body">
-          <span class="siren-slot siren-lg" aria-hidden="true"></span>
-          <span class="hazard-badge">
-            <span class="blink-dot"></span>
-            <span data-i18n="statusBuild">Under Construction</span>
-          </span>
-          <h3 data-i18n="researchCardTitle">Research Topics</h3>
-          <p data-i18n="researchDesc">
-            Research topics and academic focus areas will be added here soon.
+      <!-- 2. Skills Summary (Bento Span 2 - Interactive) -->
+      <div id="skills" class="bento-card span-2" style="border-color: rgba(0, 210, 255, 0.35);">
+        <div>
+          <h2 class="bento-card-title" data-i18n="skillsTitle">Skills Summary</h2>
+          <div class="skills-summary-box" style="margin-top: 1rem;">
+            <div class="summary-bar">
+              <div class="bar-label"><span>SolidWorks</span><span>76%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 76%;"></div></div>
+            </div>
+            <div class="summary-bar">
+              <div class="bar-label"><span>PVsyst</span><span>72%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 72%;"></div></div>
+            </div>
+            <div class="summary-bar">
+              <div class="bar-label"><span>MS Project</span><span>70%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 70%;"></div></div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-outline" style="font-size: 0.8rem; padding: 0.5rem 0.8rem; width: 100%; justify-content: center;" onclick="openSkillsModal()" data-i18n="viewSkills">
+          View Skills Matrix →
+        </button>
+      </div>
+
+      <!-- 3. Research Interests (Bento Span 3 - Hazard) -->
+      <div id="research" class="bento-card span-3 hazard-card">
+        <div class="hazard-stripe"></div>
+        <div class="hazard-body">
+          <svg class="siren-icon" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2"><path d="M12 2a5 5 0 0 1 5 5v5h2v2h-14v-2h2v-5a5 5 0 0 1 5-5zM5 22h14v-2h-14zM12 2v-2M18 5l2-2M6 5l-2-2"></path></svg>
+          <span class="hazard-badge"><span class="hazard-dot"></span><span data-i18n="statusBuild">Under Construction</span></span>
+          <h3 data-i18n="researchTitle">Research Interests</h3>
+          <p style="font-size: 0.88rem; color: var(--text-secondary);" data-i18n="researchDesc">
+            Mechatronics, robotics, control systems, and automated mechanical simulation topics will be added here soon.
           </p>
-          <div class="mini-progress-track">
-            <div class="mini-progress-bar"></div>
-          </div>
         </div>
-        <div class="hazard-tape reverse"></div>
+        <div class="hazard-stripe"></div>
       </div>
-    </section>
 
-    <!-- Projects & Publications (Hazard Stripes + Siren) -->
-    <section id="work" class="reveal">
-      <h2 class="section-title" data-i18n="workTitle">Projects & Publications</h2>
-      <div class="grid-2">
-        <div class="card construction-card">
-          <div class="hazard-tape"></div>
-          <div class="construction-body">
-            <span class="siren-slot siren-lg" aria-hidden="true"></span>
-            <span class="hazard-badge">
-              <span class="blink-dot"></span>
-              <span data-i18n="statusSoon">Coming Soon</span>
-            </span>
-            <h3 data-i18n="projTitle">Engineering Projects</h3>
-            <p data-i18n="projDesc">
-              CAD designs, mechatronics prototypes, and simulation projects are currently being documented and will be published here soon.
-            </p>
-            <div class="mini-progress-track">
-              <div class="mini-progress-bar"></div>
-            </div>
-          </div>
-          <div class="hazard-tape reverse"></div>
+      <!-- 4. Projects & Publications (Bento Span 3 - Hazard) -->
+      <div id="work" class="bento-card span-3 hazard-card">
+        <div class="hazard-stripe"></div>
+        <div class="hazard-body">
+          <svg class="siren-icon" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2"><path d="M12 2a5 5 0 0 1 5 5v5h2v2h-14v-2h2v-5a5 5 0 0 1 5-5zM5 22h14v-2h-14zM12 2v-2M18 5l2-2M6 5l-2-2"></path></svg>
+          <span class="hazard-badge"><span class="hazard-dot"></span><span data-i18n="soon">Coming Soon</span></span>
+          <h3 data-i18n="workTitle">Projects & Publications</h3>
+          <p style="font-size: 0.88rem; color: var(--text-secondary);" data-i18n="projDesc">
+            CAD designs, prototypes, and research papers are being prepared and will be published shortly.
+          </p>
         </div>
-
-        <div class="card construction-card">
-          <div class="hazard-tape"></div>
-          <div class="construction-body">
-            <span class="siren-slot siren-lg" aria-hidden="true"></span>
-            <span class="hazard-badge">
-              <span class="blink-dot"></span>
-              <span data-i18n="statusBuild">Under Construction</span>
-            </span>
-            <h3 data-i18n="pubTitle">Academic Publications</h3>
-            <p data-i18n="pubDesc">
-              Research papers, technical reports, and academic articles in mechanical engineering and mechatronics will be added here.
-            </p>
-            <div class="mini-progress-track">
-              <div class="mini-progress-bar"></div>
-            </div>
-          </div>
-          <div class="hazard-tape reverse"></div>
-        </div>
+        <div class="hazard-stripe"></div>
       </div>
-    </section>
 
-    <!-- Contact -->
-    <section id="contact" class="reveal">
-      <h2 class="section-title" data-i18n="contactTitle">Contact</h2>
-      <div class="card">
-        <p class="about-text" data-i18n="contactText">
-          Feel free to reach out for academic collaborations, research discussions, or engineering inquiries.
-        </p>
-        <div class="contact-grid">
-          <a href="mailto:amir.shayesteh40@gmail.com" class="social-card">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-            </svg>
-            <div class="social-meta">
-              <span class="social-label" data-i18n="lblEmail">Email</span>
-              <span class="social-handle">amir.shayesteh40@gmail.com</span>
-            </div>
-          </a>
-
-          <a href="https://www.linkedin.com/in/shayinjast" target="_blank" rel="noopener" class="social-card">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path>
-              <rect x="2" y="9" width="4" height="12"></rect>
-              <circle cx="4" cy="4" r="2"></circle>
-            </svg>
-            <div class="social-meta">
-              <span class="social-label">LinkedIn</span>
-              <span class="social-handle">@shayinjast</span>
-            </div>
-          </a>
-
-          <a href="https://www.instagram.com/shayinjast" target="_blank" rel="noopener" class="social-card">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-            <div class="social-meta">
-              <span class="social-label">Instagram</span>
-              <span class="social-handle">@shayinjast</span>
-            </div>
-          </a>
-
-          <a href="https://t.me/shayinjast" target="_blank" rel="noopener" class="social-card">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 2 11 13"></path>
-              <path d="M22 2 15 22 11 13 2 9 22 2z"></path>
-            </svg>
-            <div class="social-meta">
-              <span class="social-label">Telegram</span>
-              <span class="social-handle">@shayinjast</span>
-            </div>
-          </a>
+      <!-- 5. Contact (Bento Span 6) -->
+      <div id="contact" class="bento-card span-6">
+        <div>
+          <h2 class="bento-card-title" data-i18n="contactTitle">Contact & Networks</h2>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0.5rem 0 1rem;" data-i18n="contactText">
+            Feel free to reach out for academic collaborations or inquiries.
+          </p>
+          <div class="contact-list">
+            <a href="mailto:amir.shayesteh40@gmail.com" class="contact-item">
+              <span data-i18n="lblEmail">Email</span>: amir.shayesteh40@gmail.com
+            </a>
+            <a href="https://www.linkedin.com/in/shayinjast" target="_blank" rel="noopener" class="contact-item">
+              LinkedIn: @shayinjast
+            </a>
+            <a href="https://www.instagram.com/shayinjast" target="_blank" rel="noopener" class="contact-item">
+              Instagram: @shayinjast
+            </a>
+            <a href="https://t.me/shayinjast" target="_blank" rel="noopener" class="contact-item">
+              Telegram: @shayinjast
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- Skills Matrix Modal (Dashboard) -->
+  <div class="modal-overlay" id="skillsModal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--accent);" data-i18n="matrixHeader">Mechatronics Skills Matrix</h2>
+        <button class="modal-close" onclick="closeSkillsModal()">×</button>
+      </div>
+      <div class="modal-body">
+        
+        <!-- Category 1: Core Mechatronics -->
+        <div>
+          <h3 class="matrix-section-title">
+            <span data-i18n="catCore">Core Mechatronics & Engineering</span>
+          </h3>
+          <div class="matrix-grid">
+            <div class="matrix-card">
+              <div class="matrix-skill-header">
+                <span class="matrix-skill-name">SolidWorks (3D CAD)</span>
+                <span class="matrix-skill-count">38 / 50 Modules (76%)</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 76%;"></div></div>
+              <p class="matrix-details" data-i18n="swDetails">Parts Modeling, Assemblies, Drafting, Motion Study, FEA Static Analysis.</p>
+            </div>
+            <div class="matrix-card">
+              <div class="matrix-skill-header">
+                <span class="matrix-skill-name">PVsyst (Solar Simulation)</span>
+                <span class="matrix-skill-count">18 / 25 Modules (72%)</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 72%;"></div></div>
+              <p class="matrix-details" data-i18n="pvDetails">Site Analysis, Shading Simulation, Grid-Tie Sizing, Loss Assessment.</p>
+            </div>
+            <div class="matrix-card">
+              <div class="matrix-skill-header">
+                <span class="matrix-skill-name">MATLAB & Simulink</span>
+                <span class="matrix-skill-count">10 / 30 Modules (33%)</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 33%; background: #f59e0b;"></div></div>
+              <p class="matrix-details" data-i18n="matDetails">Matrix Computation, Control System Toolbox (Ongoing / In Progress).</p>
+            </div>
+            <div class="matrix-card">
+              <div class="matrix-skill-header">
+                <span class="matrix-skill-name">Arduino & Embedded</span>
+                <span class="matrix-skill-count">8 / 20 Modules (40%)</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 40%; background: #f59e0b;"></div></div>
+              <p class="matrix-details" data-i18n="ardDetails">Basic I/O, PWM Control, Sensor Integration, Actuators (Ongoing).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 2: PM & Productivity -->
+        <div>
+          <h3 class="matrix-section-title">
+            <span data-i18n="catPm">Project Management & Engineering Tools</span>
+          </h3>
+          <div class="matrix-grid">
+            <div class="matrix-card">
+              <div class="matrix-skill-header">
+                <span class="matrix-skill-name">Microsoft Project</span>
+                <span class="matrix-skill-count">14 / 20 Modules (70%)</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 70%;"></div></div>
+              <p class="matrix-details" data-i18n="mspDetails">WBS (Work Breakdown), Gantt Charts, Resource Allocation, Milestones.</p>
+            </div>
+            <div class="matrix-card">
+              <div class="matrix-skill-header">
+                <span class="matrix-skill-name">Microsoft Excel (Engineering)</span>
+                <span class="matrix-skill-count">24 / 30 Modules (80%)</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 80%;"></div></div>
+              <p class="matrix-details" data-i18n="xlDetails">Data Analysis, Engineering Formulas, Pivot Tables, Charting.</p>
+            </div>
+            <div class="matrix-card">
+              <div class="matrix-skill-header">
+                <span class="matrix-skill-name">MS Word & Technical Writing</span>
+                <span class="matrix-skill-count">16 / 20 Modules (80%)</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 80%;"></div></div>
+              <p class="matrix-details" data-i18n="wordDetails">Technical Documentation, Academic Reports, Formatting standards.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 3: Lateral / Unrelated Skills -->
+        <div>
+          <h3 class="matrix-section-title">
+            <span data-i18n="catLateral">Lateral & Multi-Dimensional Skills</span>
+          </h3>
+          <div class="matrix-grid">
+            <div class="matrix-card">
+              <div class="matrix-skill-header">
+                <span class="matrix-skill-name">Graphic Design & UI Basics</span>
+                <span class="matrix-skill-count">18 / 25 Modules (72%)</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 72%;"></div></div>
+              <p class="matrix-details" data-i18n="gdDetails">Visual Presentation, Poster Design, Portfolio Layouts, Canva/Figma.</p>
+            </div>
+            <div class="matrix-card">
+              <div class="matrix-skill-header">
+                <span class="matrix-skill-name">Video Editing & Content</span>
+                <span class="matrix-skill-count">12 / 20 Modules (60%)</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 60%;"></div></div>
+              <p class="matrix-details" data-i18n="vidDetails">Project Demonstrations, Concept Video Cuts, Educational Clips.</p>
+            </div>
+            <div class="matrix-card">
+              <div class="matrix-skill-header">
+                <span class="matrix-skill-name">English (Technical & Academic)</span>
+                <span class="matrix-skill-count">42 / 50 Modules (84%)</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 84%;"></div></div>
+              <p class="matrix-details" data-i18n="engDetails">Research Paper Reading, Technical Writing, Academic Communication.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
 
   <footer>
     <span data-i18n="footerText">© 2026 Amirhossein Shayesteh-fard. All rights reserved.</span>
   </footer>
 
   <script>
-    // 1. Inject Animated Siren / Warning Beacon SVG into all Under Construction slots
-    const sirenSVGMarkup = `
-      <svg class="siren-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <line class="siren-ray r1" x1="32" y1="6" x2="32" y2="14" stroke-width="3.5" stroke-linecap="round"></line>
-        <line class="siren-ray r2" x1="12" y1="16" x2="18" y2="21" stroke-width="3.5" stroke-linecap="round"></line>
-        <line class="siren-ray r3" x1="52" y1="16" x2="46" y2="21" stroke-width="3.5" stroke-linecap="round"></line>
-        <line class="siren-ray r4" x1="6" y1="33" x2="14" y2="33" stroke-width="3.5" stroke-linecap="round"></line>
-        <line class="siren-ray r5" x1="58" y1="33" x2="50" y2="33" stroke-width="3.5" stroke-linecap="round"></line>
-        <circle class="siren-halo" cx="32" cy="34" r="17"></circle>
-        <path class="siren-dome" d="M18 44V33A14 14 0 0 1 46 33V44H18Z" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"></path>
-        <path d="M23 33A9 9 0 0 1 32 24" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.85"></path>
-        <ellipse class="siren-core" cx="32" cy="35" rx="4.5" ry="6"></ellipse>
-        <rect x="13" y="44" width="38" height="7" rx="2.5" fill="#1e293b" stroke="#111827" stroke-width="2"></rect>
-        <rect x="19" y="46.5" width="26" height="2" rx="1" fill="#facc15" opacity="0.9"></rect>
-        <rect x="10" y="51" width="44" height="5" rx="2" fill="#0f172a"></rect>
-      </svg>
-    `;
-    document.querySelectorAll(".siren-slot").forEach(slot => {
-      slot.innerHTML = sirenSVGMarkup;
+    // Mobile Drawer Toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+
+    menuToggle.addEventListener("click", () => {
+      mobileDrawer.classList.toggle("open");
+      menuToggle.classList.toggle("active");
     });
 
-    // 2. Precision Mechanical Gear Generator (SVG)
-    function createGearSVG(teeth, outerR, rootR, holeR, spokeCount) {
-      const cx = 150, cy = 150;
-      const step = (Math.PI * 2) / teeth;
-      let d = "";
+    mobileDrawer.addEventListener("click", () => {
+      mobileDrawer.classList.remove("open");
+    });
 
-      for (let i = 0; i < teeth; i++) {
-        const a0 = i * step;
-        const a1 = a0 + step * 0.14;
-        const a2 = a0 + step * 0.24;
-        const a3 = a0 + step * 0.50;
-        const a4 = a0 + step * 0.60;
-
-        const pts = [
-          [cx + rootR * Math.cos(a0), cy + rootR * Math.sin(a0)],
-          [cx + rootR * Math.cos(a1), cy + rootR * Math.sin(a1)],
-          [cx + outerR * Math.cos(a2), cy + outerR * Math.sin(a2)],
-          [cx + outerR * Math.cos(a3), cy + outerR * Math.sin(a3)],
-          [cx + rootR * Math.cos(a4), cy + rootR * Math.sin(a4)]
-        ];
-
-        d += (i === 0 ? `M ${pts[0][0].toFixed(2)} ${pts[0][1].toFixed(2)} ` : `L ${pts[0][0].toFixed(2)} ${pts[0][1].toFixed(2)} `);
-        for (let j = 1; j < pts.length; j++) {
-          d += `L ${pts[j][0].toFixed(2)} ${pts[j][1].toFixed(2)} `;
-        }
-      }
-      d += "Z ";
-
-      // Inner center bore (evenodd cutout)
-      d += `M ${cx + holeR} ${cy} A ${holeR} ${holeR} 0 1 0 ${cx - holeR} ${cy} A ${holeR} ${holeR} 0 1 0 ${cx + holeR} ${cy} Z `;
-
-      // Radial lightening holes
-      if (spokeCount > 0) {
-        const ringR = (rootR + holeR) * 0.52;
-        const cutoutR = Math.min((rootR - holeR) * 0.27, 22);
-        for (let s = 0; s < spokeCount; s++) {
-          const ang = (s * Math.PI * 2) / spokeCount;
-          const hx = cx + ringR * Math.cos(ang);
-          const hy = cy + ringR * Math.sin(ang);
-          d += `M ${(hx + cutoutR).toFixed(2)} ${hy.toFixed(2)} A ${cutoutR} ${cutoutR} 0 1 0 ${(hx - cutoutR).toFixed(2)} ${hy.toFixed(2)} A ${cutoutR} ${cutoutR} 0 1 0 ${(hx + cutoutR).toFixed(2)} ${hy.toFixed(2)} Z `;
-        }
-      }
-
-      const pitchR = (outerR + rootR) * 0.5;
-      return `
-        <svg class="gear-svg" viewBox="0 0 300 300">
-          <path class="gear-body" fill-rule="evenodd" d="${d}" />
-          <circle class="gear-guide" cx="${cx}" cy="${cy}" r="${pitchR.toFixed(1)}" />
-          <line class="gear-axis" x1="${cx - outerR - 12}" y1="${cy}" x2="${cx + outerR + 12}" y2="${cy}" />
-          <line class="gear-axis" x1="${cx}" y1="${cy - outerR - 12}" x2="${cx}" y2="${cy + outerR + 12}" />
-        </svg>
-      `;
+    // Skills Matrix Modal
+    function openSkillsModal() {
+      document.getElementById("skillsModal").classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+    function closeSkillsModal() {
+      document.getElementById("skillsModal").classList.remove("active");
+      document.body.style.overflow = "auto";
     }
 
-    const gearSpecs = [
-      { sel: ".gear-1", teeth: 24, outerR: 132, rootR: 112, holeR: 26, spokes: 6 },
-      { sel: ".gear-2", teeth: 12, outerR: 122, rootR: 92,  holeR: 26, spokes: 4 },
-      { sel: ".gear-3", teeth: 20, outerR: 132, rootR: 108, holeR: 28, spokes: 5 },
-      { sel: ".gear-4", teeth: 10, outerR: 120, rootR: 88,  holeR: 24, spokes: 0 }
-    ];
-
-    const gearElements = [];
-    gearSpecs.forEach(spec => {
-      const el = document.querySelector(spec.sel);
-      if (el) {
-        el.innerHTML = createGearSVG(spec.teeth, spec.outerR, spec.rootR, spec.holeR, spec.spokes);
-        gearElements.push({ el, ratio: parseFloat(el.dataset.ratio || "0.3") });
+    // Modal click outside to close
+    document.getElementById("skillsModal").addEventListener("click", (e) => {
+      if (e.target === document.getElementById("skillsModal")) {
+        closeSkillsModal();
       }
     });
 
-    // 3. Smooth Light -> Dark Theme Transition & Gear Rotation on Scroll
-    const rootStyle = document.documentElement.style;
-    const progressEl = document.getElementById("scrollProgress");
-
-    const lerp = (a, b, t) => a + (b - a) * t;
-    const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
-    const smoothstep = (edge0, edge1, x) => {
-      const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
-      return t * t * (3 - 2 * t);
-    };
-    const lerpRGB = (c1, c2, t) =>
-      `rgb(${Math.round(lerp(c1[0], c2[0], t))}, ${Math.round(lerp(c1[1], c2[1], t))}, ${Math.round(lerp(c1[2], c2[2], t))})`;
-    const lerpRGBA = (c1, c2, t) =>
-      `rgba(${Math.round(lerp(c1[0], c2[0], t))}, ${Math.round(lerp(c1[1], c2[1], t))}, ${Math.round(lerp(c1[2], c2[2], t))}, ${lerp(c1[3], c2[3], t).toFixed(3)})`;
-
-    let ticking = false;
-    function updateScrollEffects() {
-      const scrollY = window.scrollY || window.pageYOffset;
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const p = clamp(scrollY / maxScroll, 0, 1);
-
-      if (progressEl) {
-        progressEl.style.width = `${(p * 100).toFixed(1)}%`;
-      }
-
-      gearElements.forEach(({ el, ratio }) => {
-        el.style.transform = `rotate(${(scrollY * ratio * 0.45).toFixed(2)}deg)`;
-      });
-
-      const tBg = smoothstep(0.08, 0.85, p);
-      const isDarkText = tBg >= 0.50;
-
-      rootStyle.setProperty("--bg-main", lerpRGB([244, 247, 251], [6, 13, 27], tBg));
-      rootStyle.setProperty("--nav-bg", lerpRGBA([244, 247, 251, 0.86], [6, 13, 27, 0.86], tBg));
-      rootStyle.setProperty("--bg-card", isDarkText ? "rgba(15, 23, 42, 0.84)" : "rgba(255, 255, 255, 0.90)");
-      rootStyle.setProperty("--text-primary", isDarkText ? "#f1f5f9" : "#0f172a");
-      rootStyle.setProperty("--text-secondary", isDarkText ? "#94a3b8" : "#475569");
-      rootStyle.setProperty("--accent", lerpRGB([2, 132, 199], [56, 189, 248], tBg));
-      rootStyle.setProperty("--accent-soft", lerpRGBA([2, 132, 199, 0.10], [56, 189, 248, 0.14], tBg));
-      rootStyle.setProperty("--border-color", lerpRGBA([15, 23, 42, 0.12], [56, 189, 248, 0.22], tBg));
-      rootStyle.setProperty("--hazard-border", lerpRGBA([217, 119, 6, 0.55], [250, 204, 21, 0.62], tBg));
-      rootStyle.setProperty("--hazard-header-bg", lerpRGBA([250, 204, 21, 0.11], [250, 204, 21, 0.08], tBg));
-      rootStyle.setProperty("--siren-ray", lerpRGB([217, 119, 6], [250, 204, 21], tBg));
-      rootStyle.setProperty("--grid-color", lerpRGBA([2, 132, 199, 0.085], [56, 189, 248, 0.06], tBg));
-      rootStyle.setProperty("--gear-stroke", lerpRGBA([2, 132, 199, 0.26], [56, 189, 248, 0.24], tBg));
-      rootStyle.setProperty("--gear-fill", lerpRGBA([14, 165, 233, 0.06], [56, 189, 248, 0.05], tBg));
-      rootStyle.setProperty("--btn-disabled-bg", isDarkText ? "rgba(255,255,255,0.05)" : "rgba(15,23,42,0.05)");
-      rootStyle.setProperty("--btn-disabled-text", isDarkText ? "#94a3b8" : "#64748b");
-
-      ticking = false;
-    }
-
-    window.addEventListener("scroll", () => {
-      if (!ticking) {
-        window.requestAnimationFrame(updateScrollEffects);
-        ticking = true;
-      }
-    }, { passive: true });
-    window.addEventListener("resize", updateScrollEffects);
-    updateScrollEffects();
-
-    // 4. Scroll Reveal Animations
-    const reveals = document.querySelectorAll(".reveal");
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      }, { threshold: 0.12 });
-      reveals.forEach(el => observer.observe(el));
-    } else {
-      reveals.forEach(el => el.classList.add("visible"));
-    }
-
-    // 5. Bilingual Toggle (English / Persian)
+    // Bilingual Translations
     const translations = {
       en: {
         navLogo: "A. Shayesteh-fard",
         navAbout: "About",
-        navBackground: "Education & Skills",
+        navSkills: "Skills Matrix",
         navResearch: "Research",
         navWork: "Projects",
         navContact: "Contact",
@@ -1237,34 +1058,40 @@
         btnEmail: "Email Me",
         btnLinkedin: "LinkedIn (@shayinjast)",
         btnCV: "Download CV",
-        cvSoon: "Soon",
-        scrollHint: "Scroll to explore",
+        soon: "Soon",
         aboutTitle: "About Me",
-        aboutText: "Final-year Mechanical Engineering undergraduate at Shahrood University of Technology. With a background in mechanical design (SolidWorks) and solar energy simulation (PVsyst), I am currently preparing to pursue a Master’s degree in Mechatronics, aiming to bridge mechanical systems with intelligent control and automation.",
-        bgTitle: "Education & Technical Skills",
-        eduDegree: "B.Sc. in Mechanical Engineering",
+        aboutText: "Final-year Mechanical Engineering undergraduate at Shahrood University of Technology. Preparing for a Master's degree in Mechatronics, aiming to bridge mechanical design with intelligent control and automation.",
         eduUni: "Shahrood University of Technology — Final Year",
-        eduDesc: "Focusing on mechanical design, energy systems, and preparing for graduate studies in Mechatronics.",
-        skillsTitle: "Software & Tools",
-        researchTitle: "Research Interests",
-        researchCardTitle: "Research Topics",
-        researchDesc: "Research topics and academic focus areas will be added here soon.",
-        workTitle: "Projects & Publications",
-        statusSoon: "Coming Soon",
+        skillsTitle: "Skills Summary",
+        viewSkills: "View Skills Matrix →",
         statusBuild: "Under Construction",
-        projTitle: "Engineering Projects",
-        projDesc: "CAD designs, mechatronics prototypes, and simulation projects are currently being documented and will be published here soon.",
-        pubTitle: "Academic Publications",
-        pubDesc: "Research papers, technical reports, and academic articles in mechanical engineering and mechatronics will be added here.",
-        contactTitle: "Contact",
-        contactText: "Feel free to reach out for academic collaborations, research discussions, or engineering inquiries.",
+        researchTitle: "Research Interests",
+        researchDesc: "Mechatronics, robotics, control systems, and automated mechanical simulation topics will be added here soon.",
+        workTitle: "Projects & Publications",
+        projDesc: "CAD designs, prototypes, and research papers are being prepared and will be published shortly.",
+        contactTitle: "Contact & Networks",
+        contactText: "Feel free to reach out for academic collaborations or inquiries.",
         lblEmail: "Email",
+        matrixHeader: "Mechatronics Skills Matrix",
+        catCore: "Core Mechatronics & Engineering",
+        catPm: "Project Management & Engineering Tools",
+        catLateral: "Lateral & Multi-Dimensional Skills",
+        swDetails: "Parts Modeling, Assemblies, Drafting, Motion Study, FEA Static Analysis.",
+        pvDetails: "Site Analysis, Shading Simulation, Grid-Tie Sizing, Loss Assessment.",
+        matDetails: "Matrix Computation, Control System Toolbox (Ongoing / In Progress).",
+        ardDetails: "Basic I/O, PWM Control, Sensor Integration, Actuators (Ongoing).",
+        mspDetails: "WBS (Work Breakdown), Gantt Charts, Resource Allocation, Milestones.",
+        xlDetails: "Data Analysis, Engineering Formulas, Pivot Tables, Charting.",
+        wordDetails: "Technical Documentation, Academic Reports, Formatting standards.",
+        gdDetails: "Visual Presentation, Poster Design, Portfolio Layouts, Canva/Figma.",
+        vidDetails: "Project Demonstrations, Concept Video Cuts, Educational Clips.",
+        engDetails: "Research Paper Reading, Technical Writing, Academic Communication.",
         footerText: "© 2026 Amirhossein Shayesteh-fard. All rights reserved."
       },
       fa: {
         navLogo: "امیرحسین شایسته‌فرد",
         navAbout: "درباره من",
-        navBackground: "تحصیلات و مهارت‌ها",
+        navSkills: "ماتریس مهارت‌ها",
         navResearch: "علایق پژوهشی",
         navWork: "پروژه‌ها",
         navContact: "تماس با من",
@@ -1274,28 +1101,34 @@
         btnEmail: "ارسال ایمیل",
         btnLinkedin: "لینکدین (@shayinjast)",
         btnCV: "دانلود رزومه",
-        cvSoon: "به‌زودی",
-        scrollHint: "اسکرول کنید",
+        soon: "به‌زودی",
         aboutTitle: "درباره من",
-        aboutText: "دانشجوی ترم آخر مهندسی مکانیک در دانشگاه صنعتی شاهرود هستم. تمرکز اصلی من بر طراحی مکانیکی (SolidWorks) و شبیه‌سازی سیستم‌های انرژی خورشیدی (PVsyst) است و در حال حاضر برای ادامه تحصیل در مقطع کارشناسی ارشد مکاترونیک آماده می‌شوم. هدف من ترکیب دانش مکانیک با سیستم‌های هوشمند و کنترل برای حل مسائل مهندسی است.",
-        bgTitle: "تحصیلات و مهارت‌های فنی",
-        eduDegree: "کارشناسی مهندسی مکانیک",
+        aboutText: "دانشجوی ترم آخر مهندسی مکانیک در دانشگاه صنعتی شاهرود هستم. در حال آماده‌سازی برای تحصیل در مقطع کارشناسی ارشد مکاترونیک با هدف تلفیق طراحی مکانیکی با سیستم‌های هوشمند و اتوماسیون.",
         eduUni: "دانشگاه صنعتی شاهرود — ترم آخر",
-        eduDesc: "متمرکز بر طراحی مکانیکی، سیستم‌های انرژی و آمادگی برای ادامه تحصیل در گرایش مکاترونیک.",
-        skillsTitle: "نرم‌افزارها و ابزارها",
-        researchTitle: "علایق پژوهشی",
-        researchCardTitle: "محورهای پژوهشی",
-        researchDesc: "موضوعات و محورهای پژوهشی به‌زودی در این بخش قرار می‌گیرند.",
-        workTitle: "پروژه‌ها و مقالات",
-        statusSoon: "به‌زودی",
+        skillsTitle: "خلاصه مهارت‌ها",
+        viewSkills: "مشاهده ماتریس مهارت‌ها ←",
         statusBuild: "در دست ساخت",
-        projTitle: "پروژه‌های مهندسی",
-        projDesc: "پروژه‌های طراحی سه‌بعدی، مکاترونیک و شبیه‌سازی در حال مستندسازی هستند و به‌زودی در این بخش منتشر خواهند شد.",
-        pubTitle: "مقالات و پژوهش‌ها",
-        pubDesc: "مقالات علمی، گزارش‌های فنی و پژوهش‌های مرتبط با مهندسی مکانیک و مکاترونیک به‌زودی به این بخش اضافه می‌شوند.",
+        researchTitle: "علایق پژوهشی",
+        researchDesc: "مباحث مکاترونیک، رباتیک، سیستم‌های کنترل و شبیه‌سازی‌های مکانیزه به‌زودی در این بخش قرار می‌گیرند.",
+        workTitle: "پروژه‌ها و مقالات",
+        projDesc: "طراحی‌های CAD، نمونه‌های اولیه مکاترونیکی و مقالات پژوهشی در حال آماده‌سازی هستند.",
         contactTitle: "راه‌های ارتباطی",
-        contactText: "برای همکاری‌های پژوهشی، ارتباطات آکادمیک و تبادل نظر مهندسی می‌توانید از طریق ایمیل یا شبکه‌های اجتماعی زیر با من در ارتباط باشید.",
+        contactText: "برای همکاری‌های پژوهشی، ارتباطات آکادمیک و تبادل نظر مهندسی می‌توانید با من در ارتباط باشید.",
         lblEmail: "ایمیل",
+        matrixHeader: "ماتریس مهارت‌های مکاترونیک",
+        catCore: "مهندسی و هسته مکاترونیک",
+        catPm: "مدیریت پروژه و ابزارهای مهندسی",
+        catLateral: "مهارت‌های جانبی و چندبعدی",
+        swDetails: "مدل‌سازی قطعات، اسمبلی، نقشه‌کشی، مطالعه حرکتی (Motion) و تحلیل تنش استاتیکی FEA.",
+        pvDetails: "تحلیل سایت، شبیه‌سازی سایه‌اندازی، ابعاددهی سیستم‌های متصل به شبکه و تخمین تلفات.",
+        matDetails: "محاسبات ماتریسی، ابزار کنترل سیستم (در حال یادگیری / در حال تکمیل).",
+        ardDetails: "ورودی/خروجی پایه، کنترل PWM، راه‌اندازی سنسورها و عملگرها (در حال تکمیل).",
+        mspDetails: "ساختار شکست کار (WBS)، نمودار گانت، تخصیص منابع و نقاط عطف پروژه.",
+        xlDetails: "تحلیل داده‌ها، فرمول‌های مهندسی، جدول‌های محوری (Pivot) و رسم نمودارهای فنی.",
+        wordDetails: "مستندسازی فنی، گزارش‌های آکادمیک و رعایت استانداردهای قالب‌بندی.",
+        gdDetails: "ارائه‌های بصری، طراحی پوسترها، چیدمان پورتفولیو و کار با Canva/Figma.",
+        vidDetails: "دموهای ویدیویی پروژه‌ها، تدوین ویدیوهای مفهومی و کلیپ‌های آموزشی.",
+        engDetails: "مطالعه مقالات علمی، نگارش متون تخصصی و ارتباطات دانشگاهی.",
         footerText: "© ۱۴۰۵ امیرحسین شایسته‌فرد. تمامی حقوق محفوظ است."
       }
     };
