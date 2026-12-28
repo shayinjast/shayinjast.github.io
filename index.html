@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amirhossein Shayesteh-fard | Mechanical Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: rgba(15, 23, 42, 0.75);
+      --border-color: rgba(56, 189, 248, 0.18);
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    body.rtl {
+      font-family: 'Vazirmatn', sans-serif;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 17, 32, 0.85);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .lang-btn {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid var(--border-color);
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .lang-btn:hover {
+      background: var(--accent);
+      color: var(--bg-main);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5rem 0 3.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent);
+      border: 1px solid var(--border-color);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero .subtitle {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary, .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      color: var(--bg-main);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      background: var(--bg-card);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      padding: 3.5rem 0 0;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 22px;
+      background: var(--accent);
+      border-radius: 4px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.75rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .about-text {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    .edu-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .edu-meta {
+      color: var(--accent);
+      font-size: 0.9rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .edu-desc {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .skill-tag {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    /* Coming Soon Cards */
+    .placeholder-card {
+      border-style: dashed;
+      border-color: rgba(56, 189, 248, 0.3);
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .placeholder-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .placeholder-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    /* Contact */
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links a { display: none; }
+      .hero { padding: 3.5rem 0 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="logo" data-i18n="navLogo">A. Shayesteh-fard</a>
+      <div class="nav-links">
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#background" data-i18n="navBackground">Education & Skills</a>
+        <a href="#work" data-i18n="navWork">Projects & Publications</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+        <button class="lang-btn" id="langToggle">فارسی</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <header class="hero">
+      <span class="badge" data-i18n="heroBadge">Mechanical Engineering Portfolio</span>
+      <h1 data-i18n="heroName">Amirhossein Shayesteh-fard</h1>
+      <p class="subtitle" data-i18n="heroSubtitle">
+        Mechanical Engineering Student | Aspiring Mechatronics Specialist
+      </p>
+      <div class="hero-actions">
+        <a href="mailto:amir.shayesteh40@gmail.com" class="btn-primary" data-i18n="btnEmail">Email Me</a>
+        <a href="https://www.linkedin.com/in/shayinjast" target="_blank" rel="noopener" class="btn-outline" data-i18n="btnLinkedin">LinkedIn (@shayinjast)</a>
+      </div>
+    </header>
+
+    <!-- About -->
+    <section id="about">
+      <h2 class="section-title" data-i18n="aboutTitle">About Me</h2>
+      <div class="card">
+        <p class="about-text" data-i18n="aboutText">
+          Final-year Mechanical Engineering undergraduate at Shahrood University of Technology. With a background in mechanical design (SolidWorks) and solar energy simulation (PVsyst), I am currently preparing to pursue a Master’s degree in Mechatronics, aiming to bridge mechanical systems with intelligent control and automation.
+        </p>
+      </div>
+    </section>
+
+    <!-- Education & Skills -->
+    <section id="background">
+      <h2 class="section-title" data-i18n="bgTitle">Education & Technical Skills</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="edu-title" data-i18n="eduDegree">B.Sc. in Mechanical Engineering</div>
+          <div class="edu-meta" data-i18n="eduUni">Shahrood University of Technology — Final Year</div>
+          <p class="edu-desc" data-i18n="eduDesc">
+            Focusing on mechanical design, energy systems, and preparing for graduate studies in Mechatronics.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="edu-title" data-i18n="skillsTitle">Software & Tools</div>
+          <div class="skills-wrap">
+            <span class="skill-tag">SolidWorks</span>
+            <span class="skill-tag">PVsyst</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects & Publications -->
+    <section id="work">
+      <h2 class="section-title" data-i18n="workTitle">Projects & Publications</h2>
+      <div class="grid-2">
+        <div class="card placeholder-card">
+          <span class="status-pill" data-i18n="statusSoon">Coming Soon</span>
+          <h3 data-i18n="projTitle">Engineering Projects</h3>
+          <p data-i18n="projDesc">
+            CAD designs, mechatronics prototypes, and simulation projects are currently being documented and will be published here soon.
+          </p>
+        </div>
+
+        <div class="card placeholder-card">
+          <span class="status-pill" data-i18n="statusBuild">Under Construction</span>
+          <h3 data-i18n="pubTitle">Academic Publications</h3>
+          <p data-i18n="pubDesc">
+            Research papers, technical reports, and academic articles in mechanical engineering and mechatronics will be added here.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 class="section-title" data-i18n="contactTitle">Contact</h2>
+      <div class="card">
+        <p class="about-text" data-i18n="contactText">
+          Feel free to reach out for academic collaborations, research discussions, or engineering inquiries.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:amir.shayesteh40@gmail.com" class="btn-outline">amir.shayesteh40@gmail.com</a>
+          <a href="https://www.linkedin.com/in/shayinjast" target="_blank" rel="noopener" class="btn-outline">LinkedIn: @shayinjast</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span data-i18n="footerText">© 2026 Amirhossein Shayesteh-fard. All rights reserved.</span>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        navLogo: "A. Shayesteh-fard",
+        navAbout: "About",
+        navBackground: "Education & Skills",
+        navWork: "Projects & Publications",
+        navContact: "Contact",
+        heroBadge: "Mechanical Engineering Portfolio",
+        heroName: "Amirhossein Shayesteh-fard",
+        heroSubtitle: "Mechanical Engineering Student | Aspiring Mechatronics Specialist",
+        btnEmail: "Email Me",
+        btnLinkedin: "LinkedIn (@shayinjast)",
+        aboutTitle: "About Me",
+        aboutText: "Final-year Mechanical Engineering undergraduate at Shahrood University of Technology. With a background in mechanical design (SolidWorks) and solar energy simulation (PVsyst), I am currently preparing to pursue a Master’s degree in Mechatronics, aiming to bridge mechanical systems with intelligent control and automation.",
+        bgTitle: "Education & Technical Skills",
+        eduDegree: "B.Sc. in Mechanical Engineering",
+        eduUni: "Shahrood University of Technology — Final Year",
+        eduDesc: "Focusing on mechanical design, energy systems, and preparing for graduate studies in Mechatronics.",
+        skillsTitle: "Software & Tools",
+        workTitle: "Projects & Publications",
+        statusSoon: "Coming Soon",
+        statusBuild: "Under Construction",
+        projTitle: "Engineering Projects",
+        projDesc: "CAD designs, mechatronics prototypes, and simulation projects are currently being documented and will be published here soon.",
+        pubTitle: "Academic Publications",
+        pubDesc: "Research papers, technical reports, and academic articles in mechanical engineering and mechatronics will be added here.",
+        contactTitle: "Contact",
+        contactText: "Feel free to reach out for academic collaborations, research discussions, or engineering inquiries.",
+        footerText: "© 2026 Amirhossein Shayesteh-fard. All rights reserved."
+      },
+      fa: {
+        navLogo: "امیرحسین شایسته‌فرد",
+        navAbout: "درباره من",
+        navBackground: "تحصیلات و مهارت‌ها",
+        navWork: "پروژه‌ها و مقالات",
+        navContact: "تماس با من",
+        heroBadge: "پورتفولیوی آکادمیک مهندسی مکانیک",
+        heroName: "امیرحسین شایسته‌فرد",
+        heroSubtitle: "دانشجوی مهندسی مکانیک | علاقه‌مند به مکاترونیک و سیستم‌های هوشمند",
+        btnEmail: "ارسال ایمیل",
+        btnLinkedin: "لینکدین (@shayinjast)",
+        aboutTitle: "درباره من",
+        aboutText: "دانشجوی ترم آخر مهندسی مکانیک در دانشگاه صنعتی شاهرود هستم. تمرکز اصلی من بر طراحی مکانیکی (SolidWorks) و شبیه‌سازی سیستم‌های انرژی خورشیدی (PVsyst) است و در حال حاضر برای ادامه تحصیل در مقطع کارشناسی ارشد مکاترونیک آماده می‌شوم. هدف من ترکیب دانش مکانیک با سیستم‌های هوشمند و کنترل برای حل مسائل مهندسی است.",
+        bgTitle: "تحصیلات و مهارت‌های فنی",
+        eduDegree: "کارشناسی مهندسی مکانیک",
+        eduUni: "دانشگاه صنعتی شاهرود — ترم آخر",
+        eduDesc: "متمرکز بر طراحی مکانیکی، سیستم‌های انرژی و آمادگی برای ادامه تحصیل در گرایش مکاترونیک.",
+        skillsTitle: "نرم‌افزارها و ابزارها",
+        workTitle: "پروژه‌ها و مقالات",
+        statusSoon: "به‌زودی",
+        statusBuild: "در دست تکمیل",
+        projTitle: "پروژه‌های مهندسی",
+        projDesc: "پروژه‌های طراحی سه‌بعدی، مکاترونیک و شبیه‌سازی در حال مستندسازی هستند و به‌زودی در این بخش منتشر خواهند شد.",
+        pubTitle: "مقالات و پژوهش‌ها",
+        pubDesc: "مقالات علمی، گزارش‌های فنی و پژوهش‌های مرتبط با مهندسی مکانیک و مکاترونیک به‌زودی به این بخش اضافه می‌شوند.",
+        contactTitle: "راه‌های ارتباطی",
+        contactText: "برای همکاری‌های پژوهشی، ارتباطات آکادمیک و تبادل نظر مهندسی می‌توانید از طریق ایمیل یا لینکدین با من در ارتباط باشید.",
+        footerText: "© ۱۴۰۵ امیرحسین شایسته‌فرد. تمامی حقوق محفوظ است."
+      }
+    };
+
+    let currentLang = "en";
+    const toggleBtn = document.getElementById("langToggle");
+
+    toggleBtn.addEventListener("click", () => {
+      currentLang = currentLang === "en" ? "fa" : "en";
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "fa" ? "rtl" : "ltr";
+      document.body.classList.toggle("rtl", currentLang === "fa");
+      toggleBtn.textContent = currentLang === "en" ? "فارسی" : "English";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[currentLang][key]) {
+          el.textContent = translations[currentLang][key];
+        }
+      });
+    });
+  </script>
+</body>
+</html>
